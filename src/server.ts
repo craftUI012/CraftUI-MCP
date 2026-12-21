@@ -5,6 +5,7 @@ import { FALLBACK_SITE_ORIGIN } from "@/constants/site";
 
 import { agentFile } from "./server/agent-files";
 import { clearOldText } from "./server/cleanup";
+import { dashboardAuthRoute } from "./server/dashboard-auth";
 import { handleMcp } from "./server/handle";
 import type { BuyerProps } from "./server/signin";
 import { signInRoute } from "./server/signin";
@@ -15,6 +16,7 @@ import { signInRoute } from "./server/signin";
 //   metadata, which is how the editor knows to open /authorize.
 // - /token, /register and the /.well-known metadata are the provider's own.
 // - Everything else is the site: the sign-in steps (src/server/signin.ts),
+//   the dashboard's admin sign-in (src/server/dashboard-auth.ts),
 //   the files for crawlers and agents (src/server/agent-files.ts), then
 //   TanStack Start (pages, docs, the open /mcp).
 
@@ -49,6 +51,7 @@ const providerFor = (origin: string) =>
           request,
           env as Parameters<typeof signInRoute>[1]
         )) ??
+        (await dashboardAuthRoute(request, env)) ??
         (await agentFile(request)) ??
         startHandler.fetch(request),
     },

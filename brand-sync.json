@@ -37,7 +37,16 @@
     "components/ui/accordion.tsx",
     "components/ui/aspect-ratio.tsx",
     "components/new-hero-section/browse/invert-lens.tsx",
-    "components/brand-context-menu.tsx"
+    "components/brand-context-menu.tsx",
+    "registry/blocks/inset-sidebar/inset-sidebar.tsx",
+    "registry/blocks/inset-sidebar/nav-rows.tsx",
+    "registry/blocks/inset-sidebar/nav-data.ts",
+    "registry/blocks/inset-sidebar/sidebar-vars.ts",
+    "registry/blocks/inset-sidebar/workspace-switcher.tsx",
+    "registry/blocks/inset-sidebar/DESIGN.md",
+    "components/ui/sidebar.tsx",
+    "components/ui/avatar.tsx",
+    "components/ui/dropdown-menu.tsx"
   ],
   "owned": [
     "constants/site.ts",

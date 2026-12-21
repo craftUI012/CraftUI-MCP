@@ -10,13 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ConnectIdRouteImport } from './routes/connect.$id'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardGoalsRouteImport } from './routes/dashboard.goals'
+import { Route as DashboardItemsRouteImport } from './routes/dashboard.items'
+import { Route as DashboardPaidRouteImport } from './routes/dashboard.paid'
+import { Route as DashboardProblemsRouteImport } from './routes/dashboard.problems'
+import { Route as DashboardSearchesRouteImport } from './routes/dashboard.searches'
+import { Route as DashboardSetupsRouteImport } from './routes/dashboard.setups'
+import { Route as DashboardTweaksRouteImport } from './routes/dashboard.tweaks'
 import { Route as DocsSplatRouteImport } from './routes/docs.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -29,6 +43,46 @@ const ConnectIdRoute = ConnectIdRouteImport.update({
   path: '/connect/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardGoalsRoute = DashboardGoalsRouteImport.update({
+  id: '/goals',
+  path: '/goals',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardItemsRoute = DashboardItemsRouteImport.update({
+  id: '/items',
+  path: '/items',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardPaidRoute = DashboardPaidRouteImport.update({
+  id: '/paid',
+  path: '/paid',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardProblemsRoute = DashboardProblemsRouteImport.update({
+  id: '/problems',
+  path: '/problems',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSearchesRoute = DashboardSearchesRouteImport.update({
+  id: '/searches',
+  path: '/searches',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSetupsRoute = DashboardSetupsRouteImport.update({
+  id: '/setups',
+  path: '/setups',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardTweaksRoute = DashboardTweaksRouteImport.update({
+  id: '/tweaks',
+  path: '/tweaks',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DocsSplatRoute = DocsSplatRouteImport.update({
   id: '/docs/$',
   path: '/docs/$',
@@ -37,33 +91,99 @@ const DocsSplatRoute = DocsSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteWithChildren
   '/mcp': typeof McpRoute
   '/connect/$id': typeof ConnectIdRoute
+  '/dashboard/goals': typeof DashboardGoalsRoute
+  '/dashboard/items': typeof DashboardItemsRoute
+  '/dashboard/paid': typeof DashboardPaidRoute
+  '/dashboard/problems': typeof DashboardProblemsRoute
+  '/dashboard/searches': typeof DashboardSearchesRoute
+  '/dashboard/setups': typeof DashboardSetupsRoute
+  '/dashboard/tweaks': typeof DashboardTweaksRoute
   '/docs/$': typeof DocsSplatRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/mcp': typeof McpRoute
   '/connect/$id': typeof ConnectIdRoute
+  '/dashboard/goals': typeof DashboardGoalsRoute
+  '/dashboard/items': typeof DashboardItemsRoute
+  '/dashboard/paid': typeof DashboardPaidRoute
+  '/dashboard/problems': typeof DashboardProblemsRoute
+  '/dashboard/searches': typeof DashboardSearchesRoute
+  '/dashboard/setups': typeof DashboardSetupsRoute
+  '/dashboard/tweaks': typeof DashboardTweaksRoute
   '/docs/$': typeof DocsSplatRoute
+  '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteWithChildren
   '/mcp': typeof McpRoute
   '/connect/$id': typeof ConnectIdRoute
+  '/dashboard/goals': typeof DashboardGoalsRoute
+  '/dashboard/items': typeof DashboardItemsRoute
+  '/dashboard/paid': typeof DashboardPaidRoute
+  '/dashboard/problems': typeof DashboardProblemsRoute
+  '/dashboard/searches': typeof DashboardSearchesRoute
+  '/dashboard/setups': typeof DashboardSetupsRoute
+  '/dashboard/tweaks': typeof DashboardTweaksRoute
   '/docs/$': typeof DocsSplatRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/mcp' | '/connect/$id' | '/docs/$'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/mcp'
+    | '/connect/$id'
+    | '/dashboard/goals'
+    | '/dashboard/items'
+    | '/dashboard/paid'
+    | '/dashboard/problems'
+    | '/dashboard/searches'
+    | '/dashboard/setups'
+    | '/dashboard/tweaks'
+    | '/docs/$'
+    | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/mcp' | '/connect/$id' | '/docs/$'
-  id: '__root__' | '/' | '/mcp' | '/connect/$id' | '/docs/$'
+  to:
+    | '/'
+    | '/mcp'
+    | '/connect/$id'
+    | '/dashboard/goals'
+    | '/dashboard/items'
+    | '/dashboard/paid'
+    | '/dashboard/problems'
+    | '/dashboard/searches'
+    | '/dashboard/setups'
+    | '/dashboard/tweaks'
+    | '/docs/$'
+    | '/dashboard'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/mcp'
+    | '/connect/$id'
+    | '/dashboard/goals'
+    | '/dashboard/items'
+    | '/dashboard/paid'
+    | '/dashboard/problems'
+    | '/dashboard/searches'
+    | '/dashboard/setups'
+    | '/dashboard/tweaks'
+    | '/docs/$'
+    | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
   McpRoute: typeof McpRoute
   ConnectIdRoute: typeof ConnectIdRoute
   DocsSplatRoute: typeof DocsSplatRoute
@@ -76,6 +196,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -92,6 +219,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConnectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/goals': {
+      id: '/dashboard/goals'
+      path: '/goals'
+      fullPath: '/dashboard/goals'
+      preLoaderRoute: typeof DashboardGoalsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/items': {
+      id: '/dashboard/items'
+      path: '/items'
+      fullPath: '/dashboard/items'
+      preLoaderRoute: typeof DashboardItemsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/paid': {
+      id: '/dashboard/paid'
+      path: '/paid'
+      fullPath: '/dashboard/paid'
+      preLoaderRoute: typeof DashboardPaidRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/problems': {
+      id: '/dashboard/problems'
+      path: '/problems'
+      fullPath: '/dashboard/problems'
+      preLoaderRoute: typeof DashboardProblemsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/searches': {
+      id: '/dashboard/searches'
+      path: '/searches'
+      fullPath: '/dashboard/searches'
+      preLoaderRoute: typeof DashboardSearchesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/setups': {
+      id: '/dashboard/setups'
+      path: '/setups'
+      fullPath: '/dashboard/setups'
+      preLoaderRoute: typeof DashboardSetupsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/tweaks': {
+      id: '/dashboard/tweaks'
+      path: '/tweaks'
+      fullPath: '/dashboard/tweaks'
+      preLoaderRoute: typeof DashboardTweaksRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/docs/$': {
       id: '/docs/$'
       path: '/docs/$'
@@ -102,8 +285,35 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface DashboardRouteChildren {
+  DashboardGoalsRoute: typeof DashboardGoalsRoute
+  DashboardItemsRoute: typeof DashboardItemsRoute
+  DashboardPaidRoute: typeof DashboardPaidRoute
+  DashboardProblemsRoute: typeof DashboardProblemsRoute
+  DashboardSearchesRoute: typeof DashboardSearchesRoute
+  DashboardSetupsRoute: typeof DashboardSetupsRoute
+  DashboardTweaksRoute: typeof DashboardTweaksRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardGoalsRoute: DashboardGoalsRoute,
+  DashboardItemsRoute: DashboardItemsRoute,
+  DashboardPaidRoute: DashboardPaidRoute,
+  DashboardProblemsRoute: DashboardProblemsRoute,
+  DashboardSearchesRoute: DashboardSearchesRoute,
+  DashboardSetupsRoute: DashboardSetupsRoute,
+  DashboardTweaksRoute: DashboardTweaksRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRouteWithChildren,
   McpRoute: McpRoute,
   ConnectIdRoute: ConnectIdRoute,
   DocsSplatRoute: DocsSplatRoute,

@@ -14,7 +14,9 @@
     "brand:check": "node scripts/brand-sync.mjs --check",
     "parity": "node scripts/parity.mjs",
     "smoke": "node scripts/smoke.mjs",
-    "test:signin": "node scripts/signin-e2e.mjs"
+    "test:signin": "node scripts/signin-e2e.mjs",
+    "test:dashboard": "node scripts/dashboard-e2e.mjs",
+    "seed:events": "node scripts/seed-events.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
