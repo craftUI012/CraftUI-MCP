@@ -10,7 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiBridgeCheckRouteImport } from './routes/api/bridge-check'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as DocsSplatRouteImport } from './routes/docs.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +18,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiBridgeCheckRoute = ApiBridgeCheckRouteImport.update({
-  id: '/api/bridge-check',
-  path: '/api/bridge-check',
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsSplatRoute = DocsSplatRouteImport.update({
@@ -31,31 +31,31 @@ const DocsSplatRoute = DocsSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/api/bridge-check': typeof ApiBridgeCheckRoute
+  '/mcp': typeof McpRoute
   '/docs/$': typeof DocsSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/api/bridge-check': typeof ApiBridgeCheckRoute
+  '/mcp': typeof McpRoute
   '/docs/$': typeof DocsSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/api/bridge-check': typeof ApiBridgeCheckRoute
+  '/mcp': typeof McpRoute
   '/docs/$': typeof DocsSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/bridge-check' | '/docs/$'
+  fullPaths: '/' | '/mcp' | '/docs/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/bridge-check' | '/docs/$'
-  id: '__root__' | '/' | '/api/bridge-check' | '/docs/$'
+  to: '/' | '/mcp' | '/docs/$'
+  id: '__root__' | '/' | '/mcp' | '/docs/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ApiBridgeCheckRoute: typeof ApiBridgeCheckRoute
+  McpRoute: typeof McpRoute
   DocsSplatRoute: typeof DocsSplatRoute
 }
 
@@ -68,11 +68,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/bridge-check': {
-      id: '/api/bridge-check'
-      path: '/api/bridge-check'
-      fullPath: '/api/bridge-check'
-      preLoaderRoute: typeof ApiBridgeCheckRouteImport
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/$': {
@@ -87,7 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ApiBridgeCheckRoute: ApiBridgeCheckRoute,
+  McpRoute: McpRoute,
   DocsSplatRoute: DocsSplatRoute,
 }
 export const routeTree = rootRouteImport

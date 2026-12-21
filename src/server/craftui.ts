@@ -1,5 +1,7 @@
 import { env } from "cloudflare:workers";
 
+import type { Catalog, ItemAnswer } from "./types";
+
 // Calls to the craftUI site over the service binding (wrangler.jsonc
 // `CRAFTUI` → craftUI-Pro/worker.ts `Internal`). The site is the single
 // source of truth for items, files, access and sign-in; this server only
@@ -34,16 +36,18 @@ const call = async (path: string, init: RequestInit = {}) => {
   return response;
 };
 
-export const fetchCatalog = async () => {
+export const fetchCatalog = async (): Promise<Catalog> => {
   const response = await call("/catalog");
   if (!response.ok) {
-    const detail = (await response.text()).slice(0, 300);
-    throw new CraftuiUnavailable("/catalog", `HTTP ${response.status}: ${detail}`);
+    throw new CraftuiUnavailable("/catalog", `HTTP ${response.status}`);
   }
   return response.json();
 };
 
-export const fetchItem = async (name: string, userId?: string) => {
+export const fetchItem = async (
+  name: string,
+  userId?: string
+): Promise<ItemAnswer | null> => {
   const query = userId ? `?user=${encodeURIComponent(userId)}` : "";
   const response = await call(`/items/${encodeURIComponent(name)}${query}`);
   if (response.status === 404) {

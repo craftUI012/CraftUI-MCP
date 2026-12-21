@@ -77,7 +77,10 @@ export default defineConfig(({ mode }) => ({
     },
     ssr: {
       build: { cssTarget: CSS_TARGET },
-      optimizeDeps: { include: SERVER_DEPS },
+      // mongodb is CommonJS with a require("punycode/") deep inside; left
+      // to load on its own in dev, workerd has no require and it fails.
+      // Pre-bundled, its requires are resolved at bundle time.
+      optimizeDeps: { include: [...SERVER_DEPS, "mongodb"] },
     },
   },
   resolve: {
@@ -88,6 +91,14 @@ export default defineConfig(({ mode }) => ({
       { find: /^next\/navigation$/, replacement: shim("next-navigation.ts") },
       { find: /^next\/image$/, replacement: shim("next-image.tsx") },
       { find: /^next\/font\/google$/, replacement: shim("next-font-google.ts") },
+      // mongodb → whatwg-url → tr46 asks for the punycode package as
+      // "punycode/" (trailing slash: the npm package, not Node's built-in).
+      // The dev bundler takes both spellings for the built-in and leaves a
+      // require() that workerd can't run, so point at the file itself.
+      {
+        find: /^punycode\/$/,
+        replacement: `${import.meta.dirname}/node_modules/punycode/punycode.es6.js`,
+      },
     ],
     tsconfigPaths: true,
   },
