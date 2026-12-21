@@ -1,0 +1,2031 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@import "./themes.css";
+
+/* Dark applies under .dark, except inside a .light scope nested in it, so a
+   section can preview light on a dark page (the landing page theme demo). */
+@custom-variant dark (&:is(.dark *):not(:is(.dark .light, .dark .light *)));
+
+@custom-variant fixed (&:is(.layout-fixed *));
+
+@theme inline {
+  --breakpoint-3xl: 1600px;
+  --breakpoint-4xl: 2000px;
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-hand: var(--font-hand);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-text: var(--brand-text);
+  --color-brand-shimmer: var(--brand-shimmer);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-code: var(--code);
+  --color-code-foreground: var(--code-foreground);
+  --color-code-highlight: var(--code-highlight);
+  --color-code-number: var(--code-number);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+  --shadow-border: var(--surface-border);
+  --shadow-border-hover: var(--surface-border-hover);
+  --shadow-elevated: var(--surface-elevated);
+  --shadow-floating: var(--surface-floating);
+  --shadow-card: var(--surface-card);
+  --shadow-card-hover: var(--surface-card-hover);
+  --shadow-button-primary: var(--button-primary-shadow);
+  --shadow-button-primary-hover: var(--button-primary-shadow-hover);
+  --shadow-button-secondary: var(--button-secondary-shadow);
+  --shadow-button-secondary-hover: var(--button-secondary-shadow-hover);
+  --shadow-device: var(--device-shadow);
+  --color-device-frame: var(--device-frame);
+  --color-device-stand: var(--device-stand);
+  --color-device-floor: var(--device-floor);
+  --color-card-tray: var(--card-tray);
+  --radius-card-tray: var(--card-tray-radius);
+  --radius-card-tray-media: var(--card-tray-media-radius);
+  --spacing-card-tray: var(--card-tray-inset);
+
+  /* Easing (see the Motion block in :root). Classes: ease-out-strong,
+     ease-in-out-strong; tw-animate enter/exit animations pick them up too. */
+  --ease-out-strong: var(--motion-ease-out);
+  --ease-in-out-strong: var(--motion-ease-in-out);
+
+  /* Vertical rhythm (see :root). Classes: gap-minor, gap-major-sm, py-section-sm… */
+  --spacing-minor: var(--space-minor);
+  --spacing-major-sm: var(--space-major-sm);
+  --spacing-major-lg: var(--space-major-lg);
+  --spacing-section-sm: calc(var(--space-major-sm) * 2);
+  --spacing-section-lg: calc(var(--space-major-lg) * 2);
+
+  /* Type scale (see :root) */
+  --text-heading-hero-sm: var(--heading-hero-sm);
+  --text-heading-hero-sm--line-height: var(--heading-hero-sm-leading);
+  --text-heading-hero-sm--letter-spacing: var(--heading-hero-sm-tracking);
+  --text-heading-hero-sm--font-weight: var(--heading-hero-weight);
+  --text-heading-hero-md: var(--heading-hero-md);
+  --text-heading-hero-md--line-height: var(--heading-hero-md-leading);
+  --text-heading-hero-md--letter-spacing: var(--heading-hero-md-tracking);
+  --text-heading-hero-md--font-weight: var(--heading-hero-weight);
+  --text-heading-hero-lg: var(--heading-hero-lg);
+  --text-heading-hero-lg--line-height: var(--heading-hero-lg-leading);
+  --text-heading-hero-lg--letter-spacing: var(--heading-hero-lg-tracking);
+  --text-heading-hero-lg--font-weight: var(--heading-hero-weight);
+  --text-heading-display-sm: var(--heading-display-sm);
+  --text-heading-display-sm--line-height: var(--heading-display-sm-leading);
+  --text-heading-display-sm--letter-spacing: var(--heading-display-sm-tracking);
+  --text-heading-display-sm--font-weight: var(--heading-display-weight);
+  --text-heading-display-md: var(--heading-display-md);
+  --text-heading-display-md--line-height: var(--heading-display-md-leading);
+  --text-heading-display-md--letter-spacing: var(--heading-display-md-tracking);
+  --text-heading-display-md--font-weight: var(--heading-display-weight);
+  --text-heading-display-lg: var(--heading-display-lg);
+  --text-heading-display-lg--line-height: var(--heading-display-lg-leading);
+  --text-heading-display-lg--letter-spacing: var(--heading-display-lg-tracking);
+  --text-heading-display-lg--font-weight: var(--heading-display-weight);
+  --text-heading-section-sm: var(--heading-section-sm);
+  --text-heading-section-sm--line-height: var(--heading-section-sm-leading);
+  --text-heading-section-sm--letter-spacing: var(--heading-section-sm-tracking);
+  --text-heading-section-sm--font-weight: var(--heading-section-weight);
+  --text-heading-section-md: var(--heading-section-md);
+  --text-heading-section-md--line-height: var(--heading-section-md-leading);
+  --text-heading-section-md--letter-spacing: var(--heading-section-md-tracking);
+  --text-heading-section-md--font-weight: var(--heading-section-weight);
+  --text-heading-section-lg: var(--heading-section-lg);
+  --text-heading-section-lg--line-height: var(--heading-section-lg-leading);
+  --text-heading-section-lg--letter-spacing: var(--heading-section-lg-tracking);
+  --text-heading-section-lg--font-weight: var(--heading-section-weight);
+  --text-heading-panel-sm: var(--heading-panel-sm);
+  --text-heading-panel-sm--line-height: var(--heading-panel-sm-leading);
+  --text-heading-panel-sm--letter-spacing: var(--heading-panel-sm-tracking);
+  --text-heading-panel-sm--font-weight: var(--heading-panel-weight);
+  --text-heading-panel-md: var(--heading-panel-md);
+  --text-heading-panel-md--line-height: var(--heading-panel-md-leading);
+  --text-heading-panel-md--letter-spacing: var(--heading-panel-md-tracking);
+  --text-heading-panel-md--font-weight: var(--heading-panel-weight);
+  --text-heading-panel-lg: var(--heading-panel-lg);
+  --text-heading-panel-lg--line-height: var(--heading-panel-lg-leading);
+  --text-heading-panel-lg--letter-spacing: var(--heading-panel-lg-tracking);
+  --text-heading-panel-lg--font-weight: var(--heading-panel-weight);
+  --text-page-lead-sm: var(--page-lead-sm);
+  --text-page-lead-sm--line-height: var(--page-lead-sm-leading);
+  --text-page-lead-sm--letter-spacing: var(--page-lead-sm-tracking);
+  --text-page-lead-sm--font-weight: var(--page-lead-weight);
+  --text-page-lead-md: var(--page-lead-md);
+  --text-page-lead-md--line-height: var(--page-lead-md-leading);
+  --text-page-lead-md--letter-spacing: var(--page-lead-md-tracking);
+  --text-page-lead-md--font-weight: var(--page-lead-weight);
+  --text-page-lead-lg: var(--page-lead-lg);
+  --text-page-lead-lg--line-height: var(--page-lead-lg-leading);
+  --text-page-lead-lg--letter-spacing: var(--page-lead-lg-tracking);
+  --text-page-lead-lg--font-weight: var(--page-lead-weight);
+  --text-card-header-sm: var(--card-header-sm);
+  --text-card-header-sm--line-height: var(--card-header-sm-leading);
+  --text-card-header-sm--letter-spacing: var(--card-header-sm-tracking);
+  --text-card-header-sm--font-weight: var(--card-header-weight);
+  --text-card-header-md: var(--card-header-md);
+  --text-card-header-md--line-height: var(--card-header-md-leading);
+  --text-card-header-md--letter-spacing: var(--card-header-md-tracking);
+  --text-card-header-md--font-weight: var(--card-header-weight);
+  --text-card-header-lg: var(--card-header-lg);
+  --text-card-header-lg--line-height: var(--card-header-lg-leading);
+  --text-card-header-lg--letter-spacing: var(--card-header-lg-tracking);
+  --text-card-header-lg--font-weight: var(--card-header-weight);
+  --text-card-description-sm: var(--card-description-sm);
+  --text-card-description-sm--line-height: var(--card-description-sm-leading);
+  --text-card-description-sm--letter-spacing: var(
+    --card-description-sm-tracking
+  );
+  --text-card-description-sm--font-weight: var(--card-description-weight);
+  --text-card-description-md: var(--card-description-md);
+  --text-card-description-md--line-height: var(--card-description-md-leading);
+  --text-card-description-md--letter-spacing: var(
+    --card-description-md-tracking
+  );
+  --text-card-description-md--font-weight: var(--card-description-weight);
+  --text-card-description-lg: var(--card-description-lg);
+  --text-card-description-lg--line-height: var(--card-description-lg-leading);
+  --text-card-description-lg--letter-spacing: var(
+    --card-description-lg-tracking
+  );
+  --text-card-description-lg--font-weight: var(--card-description-weight);
+  --text-card-body-sm: var(--card-body-sm);
+  --text-card-body-sm--line-height: var(--card-body-sm-leading);
+  --text-card-body-sm--letter-spacing: var(--card-body-sm-tracking);
+  --text-card-body-sm--font-weight: var(--card-body-weight);
+  --text-card-body-md: var(--card-body-md);
+  --text-card-body-md--line-height: var(--card-body-md-leading);
+  --text-card-body-md--letter-spacing: var(--card-body-md-tracking);
+  --text-card-body-md--font-weight: var(--card-body-weight);
+  --text-card-body-lg: var(--card-body-lg);
+  --text-card-body-lg--line-height: var(--card-body-lg-leading);
+  --text-card-body-lg--letter-spacing: var(--card-body-lg-tracking);
+  --text-card-body-lg--font-weight: var(--card-body-weight);
+  --text-card-label-sm: var(--card-label-sm);
+  --text-card-label-sm--line-height: var(--card-label-sm-leading);
+  --text-card-label-sm--letter-spacing: var(--card-label-sm-tracking);
+  --text-card-label-sm--font-weight: var(--card-label-weight);
+  --text-card-label-md: var(--card-label-md);
+  --text-card-label-md--line-height: var(--card-label-md-leading);
+  --text-card-label-md--letter-spacing: var(--card-label-md-tracking);
+  --text-card-label-md--font-weight: var(--card-label-weight);
+  --text-card-label-lg: var(--card-label-lg);
+  --text-card-label-lg--line-height: var(--card-label-lg-leading);
+  --text-card-label-lg--letter-spacing: var(--card-label-lg-tracking);
+  --text-card-label-lg--font-weight: var(--card-label-weight);
+  --text-card-caption-sm: var(--card-caption-sm);
+  --text-card-caption-sm--line-height: var(--card-caption-sm-leading);
+  --text-card-caption-sm--letter-spacing: var(--card-caption-sm-tracking);
+  --text-card-caption-sm--font-weight: var(--card-caption-weight);
+  --text-card-caption-md: var(--card-caption-md);
+  --text-card-caption-md--line-height: var(--card-caption-md-leading);
+  --text-card-caption-md--letter-spacing: var(--card-caption-md-tracking);
+  --text-card-caption-md--font-weight: var(--card-caption-weight);
+  --text-card-caption-lg: var(--card-caption-lg);
+  --text-card-caption-lg--line-height: var(--card-caption-lg-leading);
+  --text-card-caption-lg--letter-spacing: var(--card-caption-lg-tracking);
+  --text-card-caption-lg--font-weight: var(--card-caption-weight);
+  --text-card-eyebrow-sm: var(--card-eyebrow-sm);
+  --text-card-eyebrow-sm--line-height: var(--card-eyebrow-sm-leading);
+  --text-card-eyebrow-sm--letter-spacing: var(--card-eyebrow-sm-tracking);
+  --text-card-eyebrow-sm--font-weight: var(--card-eyebrow-weight);
+  --text-card-eyebrow-md: var(--card-eyebrow-md);
+  --text-card-eyebrow-md--line-height: var(--card-eyebrow-md-leading);
+  --text-card-eyebrow-md--letter-spacing: var(--card-eyebrow-md-tracking);
+  --text-card-eyebrow-md--font-weight: var(--card-eyebrow-weight);
+  --text-card-eyebrow-lg: var(--card-eyebrow-lg);
+  --text-card-eyebrow-lg--line-height: var(--card-eyebrow-lg-leading);
+  --text-card-eyebrow-lg--letter-spacing: var(--card-eyebrow-lg-tracking);
+  --text-card-eyebrow-lg--font-weight: var(--card-eyebrow-weight);
+  --text-card-metric-sm: var(--card-metric-sm);
+  --text-card-metric-sm--line-height: var(--card-metric-sm-leading);
+  --text-card-metric-sm--letter-spacing: var(--card-metric-sm-tracking);
+  --text-card-metric-sm--font-weight: var(--card-metric-weight);
+  --text-card-metric-md: var(--card-metric-md);
+  --text-card-metric-md--line-height: var(--card-metric-md-leading);
+  --text-card-metric-md--letter-spacing: var(--card-metric-md-tracking);
+  --text-card-metric-md--font-weight: var(--card-metric-weight);
+  --text-card-metric-lg: var(--card-metric-lg);
+  --text-card-metric-lg--line-height: var(--card-metric-lg-leading);
+  --text-card-metric-lg--letter-spacing: var(--card-metric-lg-tracking);
+  --text-card-metric-lg--font-weight: var(--card-metric-weight);
+  --text-card-metric-hero-sm: var(--card-metric-hero-sm);
+  --text-card-metric-hero-sm--line-height: var(--card-metric-hero-sm-leading);
+  --text-card-metric-hero-sm--letter-spacing: var(
+    --card-metric-hero-sm-tracking
+  );
+  --text-card-metric-hero-sm--font-weight: var(--card-metric-hero-weight);
+  --text-card-metric-hero-md: var(--card-metric-hero-md);
+  --text-card-metric-hero-md--line-height: var(--card-metric-hero-md-leading);
+  --text-card-metric-hero-md--letter-spacing: var(
+    --card-metric-hero-md-tracking
+  );
+  --text-card-metric-hero-md--font-weight: var(--card-metric-hero-weight);
+  --text-card-metric-hero-lg: var(--card-metric-hero-lg);
+  --text-card-metric-hero-lg--line-height: var(--card-metric-hero-lg-leading);
+  --text-card-metric-hero-lg--letter-spacing: var(
+    --card-metric-hero-lg-tracking
+  );
+  --text-card-metric-hero-lg--font-weight: var(--card-metric-hero-weight);
+}
+
+/* Light tokens. `.light` repeats them so an element can scope itself to the
+   light theme inside a dark page; `.dark` (below) does the reverse. */
+:root,
+.light {
+  --radius: 0.625rem;
+  --brand: oklch(42.4% 0.199 265.638);
+  --brand-foreground: oklch(0.985 0 0);
+  /* Brand as text. Plain brand on white is 8.8:1. Shimmer is the brighter
+     glint that sweeps across animated brand text (hero eyebrow). */
+  --brand-text: var(--brand);
+  --brand-shimmer: color-mix(in oklab, var(--brand) 60%, white);
+  /* "Coming soon" colour wave (navbar dropdown): four hues the letters cycle
+     through, brand indigo first. Mid lightness, so small text holds on white. */
+  --wave-1: var(--brand);
+  --wave-2: oklch(0.55 0.22 330);
+  --wave-3: oklch(0.6 0.17 45);
+  --wave-4: oklch(0.55 0.13 185);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: var(--color-blue-300);
+  --chart-2: var(--color-blue-500);
+  --chart-3: var(--color-blue-600);
+  --chart-4: var(--color-blue-700);
+  --chart-5: var(--color-blue-800);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-foreground);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --surface: oklch(0.98 0 0);
+  --surface-foreground: var(--foreground);
+  --code: var(--surface);
+  --code-foreground: var(--surface-foreground);
+  --code-highlight: oklch(0.96 0 0);
+  --code-number: oklch(0.56 0 0);
+  --selection: var(--brand);
+  --selection-foreground: var(--brand-foreground);
+  /* Shadow-as-border. Every edge token is one family: a 1px ring plus four
+     drops doubling in distance (1 > 3 > 6 > 12px), only the strength changes.
+     Pairs that transition into each other (border > border-hover, card >
+     card-hover, button > button-hover) keep the same layer count (5 light,
+     7 dark), so hover eases instead of snapping.
+     border: badges, alerts, icon boxes, plain containers. Mostly ring. */
+  --surface-border:
+    0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 1px -0.5px rgba(0, 0, 0, 0.04),
+    0 3px 3px -1.5px rgba(0, 0, 0, 0.03), 0 6px 6px -3px rgba(0, 0, 0, 0.02),
+    0 12px 12px -6px rgba(0, 0, 0, 0.01);
+  --surface-border-hover:
+    0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 1px -0.5px rgba(0, 0, 0, 0.05),
+    0 3px 3px -1.5px rgba(0, 0, 0, 0.04), 0 6px 6px -3px rgba(0, 0, 0, 0.03),
+    0 12px 12px -6px rgba(0, 0, 0, 0.02);
+  /* Elevated: popovers, menus, dialogs, tooltips. Same family pushed one step
+     further out (2 > 6 > 12 > 24px) so overlays clear the content below. */
+  --surface-elevated:
+    0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 2px -1px rgba(0, 0, 0, 0.06),
+    0 6px 6px -3px rgba(0, 0, 0, 0.06), 0 12px 12px -6px rgba(0, 0, 0, 0.06),
+    0 24px 24px -12px rgba(0, 0, 0, 0.08);
+  /* Floating: sticky and floating bars (elevation 5). Same ring + four drops
+     doubling in distance as the dark value, at light-ground strength; the white
+     highlights are dropped because they don't show on a white surface.
+     Offsets stay in px: hairline shadows don't scale with text. */
+  --surface-floating:
+    0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 1px -0.5px rgba(0, 0, 0, 0.06),
+    0 3px 3px -1.5px rgba(0, 0, 0, 0.06), 0 6px 6px -3px rgba(0, 0, 0, 0.06),
+    0 12px 12px -6px rgba(0, 0, 0, 0.06);
+  /* Card: showcase and content cards at rest. Same layers as floating, much
+     quieter, so a card sits on the page rather than hovering over it. Hover
+     lifts it to the floating elevation; both stacks have the same number of
+     layers, so the change eases instead of snapping. */
+  --surface-card:
+    0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 1px -0.5px rgba(0, 0, 0, 0.04),
+    0 3px 3px -1.5px rgba(0, 0, 0, 0.04), 0 6px 6px -3px rgba(0, 0, 0, 0.03),
+    0 12px 12px -6px rgba(0, 0, 0, 0.02);
+  --surface-card-hover: var(--surface-floating);
+  /* Primary button (brand fill): a white top-edge highlight and inner
+     hairline give the fill a pressed-glass edge, an outer ring in a darker
+     brand, then brand-tinted drops. 7 layers in both themes. */
+  --button-primary-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 0 1px color-mix(in oklab, var(--brand) 70%, black),
+    0 1px 1px -0.5px color-mix(in oklab, var(--brand) 24%, transparent),
+    0 3px 3px -1.5px color-mix(in oklab, var(--brand) 20%, transparent),
+    0 6px 6px -3px color-mix(in oklab, var(--brand) 14%, transparent),
+    0 12px 12px -6px color-mix(in oklab, var(--brand) 8%, transparent);
+  --button-primary-shadow-hover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 0 1px color-mix(in oklab, var(--brand) 70%, black),
+    0 1px 1px -0.5px color-mix(in oklab, var(--brand) 30%, transparent),
+    0 3px 3px -1.5px color-mix(in oklab, var(--brand) 26%, transparent),
+    0 6px 6px -3px color-mix(in oklab, var(--brand) 20%, transparent),
+    0 12px 12px -6px color-mix(in oklab, var(--brand) 14%, transparent);
+  /* Secondary button (outline and secondary variants): the floating stack,
+     lifting a step on hover. */
+  --button-secondary-shadow: var(--surface-floating);
+  --button-secondary-shadow-hover:
+    0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 1px -0.5px rgba(0, 0, 0, 0.08),
+    0 3px 3px -1.5px rgba(0, 0, 0, 0.08), 0 6px 6px -3px rgba(0, 0, 0, 0.08),
+    0 12px 12px -6px rgba(0, 0, 0, 0.08);
+  /* Device mockups (templates showcase): hardware, so the frame stays near
+     black in both themes. device-shadow = a metal edge (inner rings) plus a
+     long, soft fall-off so the device stands on the page; device-floor is
+     the contact shadow under it; device-stand is the monitor's aluminium. */
+  --device-frame: oklch(0.2 0 0);
+  --device-stand: oklch(0.87 0 0);
+  --device-floor: rgba(0, 0, 0, 0.16);
+  --device-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 12px 24px -8px rgba(0, 0, 0, 0.12),
+    0 32px 64px -20px rgba(0, 0, 0, 0.18), 0 64px 120px -40px rgba(0, 0, 0, 0.2);
+  /* Card tray (the browse cards, browse-card-parts.tsx): a tray holding the
+     screenshot close, its name underneath. Light: muted grey, so the white
+     page, the tray and the screenshot are three steps (a white card on a
+     white page left only a 6% ring to find its edge). The media corner is
+     concentric: the tray's corner less the inset.
+     Classes: bg-card-tray, p-card-tray, rounded-card-tray,
+     rounded-card-tray-media. */
+  --card-tray: var(--muted);
+  --card-tray-inset: 0.625rem;
+  --card-tray-radius: 1.5rem;
+  --card-tray-media-radius: calc(
+    var(--card-tray-radius) - var(--card-tray-inset)
+  );
+
+  /* Hero media tone — keeps the hero photos behind the one brand action.
+     Wall-wide pull on every tile, plus a depth fade: tiles nearest the copy
+     start at the "near" values and ramp to full by the far edge, so the
+     photos recede in colour as well as opacity. Used by `hero-media-tone`. */
+  --hero-media-saturation: 0.8;
+  --hero-media-brightness: 1;
+  --hero-media-contrast: 0.95;
+  --hero-media-near-saturation: 0.35;
+  --hero-media-near-brightness: 1.12;
+
+  /* ---------------------------------------------------------------------
+     Vertical rhythm: one minor and one major unit for every vertical gap in
+     page layout. Default to these two; any third value is a deliberate,
+     documented exception.
+
+       minor  inside a group: eyebrow > heading > paragraph, a card's
+              title > meta, a label > its field
+       major  between groups: header > grid, grid > CTA, block > block
+       section padding = 2 x major (derived, not a third unit)
+
+     Markup is mobile-first, like the type scale:
+       gap-minor
+       gap-major-sm lg:gap-major-lg
+       py-section-sm lg:py-section-lg
+
+     Spacing inside a component (icon > label, button padding, badge gaps)
+     is the component's own business and stays on the regular scale.
+     --------------------------------------------------------------------- */
+  --space-minor: 0.75rem;
+  --space-major-sm: 2.5rem;
+  --space-major-lg: 3rem;
+
+  /* ---------------------------------------------------------------------
+     Type scale — one value per breakpoint, picked in markup with
+     `text-{role}-sm md:text-{role}-md lg:text-{role}-lg` (mobile-first).
+     All sizes in rem.
+
+     Every role is documented in the Design Admin type table
+     (/design-admin), which reads it straight from this file. When you add
+     or change a role, keep all of these in step:
+
+       1. Here in :root —
+            --{role}-usage       "what it is for"   (shown in the table)
+            --{role}-weight      font weight
+            --{role}-sm|md|lg    font size, plus -leading and -tracking
+       2. In @theme inline — register --text-{role}-{size} (+ --line-height,
+          --letter-spacing, --font-weight) so Tailwind generates the class.
+       3. In constants/typography.ts — add the role to TYPE_ROLES and TYPE
+          so cn() / tailwind-merge treat it as a font size.
+
+     The table flags any role that is missing from step 2 or 3.
+     --------------------------------------------------------------------- */
+
+  /* heading-hero — The landing-page hero headline, one per site. */
+  --heading-hero-usage: "Landing-page hero headline only; bigger than heading-display. One per site.";
+  --heading-hero-weight: 500;
+  --heading-hero-sm: 2.25rem;
+  --heading-hero-sm-leading: 2.5rem;
+  --heading-hero-sm-tracking: -0.0675rem;
+  --heading-hero-md: 3rem;
+  --heading-hero-md-leading: 3.25rem;
+  --heading-hero-md-tracking: -0.09rem;
+  --heading-hero-lg: 4rem;
+  --heading-hero-lg-leading: 4.25rem;
+  --heading-hero-lg-tracking: -0.12rem;
+
+  /* heading-display — Page title (h1), one per page. */
+  --heading-display-usage: "Page title (h1). One per page, e.g. the Design Admin header.";
+  --heading-display-weight: 500;
+  --heading-display-sm: 1.875rem;
+  --heading-display-sm-leading: 2.25rem;
+  --heading-display-sm-tracking: -0.0375rem;
+  --heading-display-md: 2.25rem;
+  --heading-display-md-leading: 2.75rem;
+  --heading-display-md-tracking: -0.045rem;
+  --heading-display-lg: 3rem;
+  --heading-display-lg-leading: 3.5rem;
+  --heading-display-lg-tracking: -0.075rem;
+
+  /* heading-section — Section title (h2) grouping a block of cards. */
+  --heading-section-usage: "Section title (h2) that groups a block of cards, e.g. 'Finance kit'.";
+  --heading-section-weight: 500;
+  --heading-section-sm: 1.25rem;
+  --heading-section-sm-leading: 1.75rem;
+  --heading-section-sm-tracking: -0.0125rem;
+  --heading-section-md: 1.5rem;
+  --heading-section-md-leading: 2rem;
+  --heading-section-md-tracking: -0.025rem;
+  --heading-section-lg: 1.875rem;
+  --heading-section-lg-leading: 2.25rem;
+  --heading-section-lg-tracking: -0.0375rem;
+
+  /* heading-panel — Title of a large panel inside a page. */
+  --heading-panel-usage: "Title of a large panel or sub-section inside a page, e.g. 'Design tokens'.";
+  --heading-panel-weight: 500;
+  --heading-panel-sm: 1rem;
+  --heading-panel-sm-leading: 1.5rem;
+  --heading-panel-sm-tracking: 0rem;
+  --heading-panel-md: 1.125rem;
+  --heading-panel-md-leading: 1.625rem;
+  --heading-panel-md-tracking: -0.01rem;
+  --heading-panel-lg: 1.25rem;
+  --heading-panel-lg-leading: 1.75rem;
+  --heading-panel-lg-tracking: -0.0125rem;
+
+  /* page-lead — Intro paragraph under the page title. */
+  --page-lead-usage: "Intro paragraph directly under the page title.";
+  --page-lead-weight: 400;
+  --page-lead-sm: 0.9375rem;
+  --page-lead-sm-leading: 1.5rem;
+  --page-lead-sm-tracking: 0rem;
+  --page-lead-md: 1rem;
+  --page-lead-md-leading: 1.5rem;
+  --page-lead-md-tracking: 0rem;
+  --page-lead-lg: 1rem;
+  --page-lead-lg-leading: 1.5rem;
+  --page-lead-lg-tracking: 0rem;
+
+  /* card-header — Card title in the card header. */
+  --card-header-usage: "Card title in the card header (KitCard title).";
+  --card-header-weight: 500;
+  --card-header-sm: 0.9375rem;
+  --card-header-sm-leading: 1.25rem;
+  --card-header-sm-tracking: 0rem;
+  --card-header-md: 1rem;
+  --card-header-md-leading: 1.375rem;
+  --card-header-md-tracking: -0.01rem;
+  --card-header-lg: 1rem;
+  --card-header-lg-leading: 1.375rem;
+  --card-header-lg-tracking: -0.01rem;
+
+  /* card-description — Supporting line under a card title. */
+  --card-description-usage: "Supporting line under a card title.";
+  --card-description-weight: 400;
+  --card-description-sm: 0.875rem;
+  --card-description-sm-leading: 1.25rem;
+  --card-description-sm-tracking: 0rem;
+  --card-description-md: 0.875rem;
+  --card-description-md-leading: 1.25rem;
+  --card-description-md-tracking: 0rem;
+  --card-description-lg: 0.875rem;
+  --card-description-lg-leading: 1.25rem;
+  --card-description-lg-tracking: 0rem;
+
+  /* card-body — Default reading text inside cards. */
+  --card-body-usage: "Default reading text inside cards: paragraphs, list rows, stat rows.";
+  --card-body-weight: 400;
+  --card-body-sm: 0.875rem;
+  --card-body-sm-leading: 1.375rem;
+  --card-body-sm-tracking: 0rem;
+  --card-body-md: 0.875rem;
+  --card-body-md-leading: 1.25rem;
+  --card-body-md-tracking: 0rem;
+  --card-body-lg: 0.875rem;
+  --card-body-lg-leading: 1.25rem;
+  --card-body-lg-tracking: 0rem;
+
+  /* card-label — Form labels and emphasised item names. */
+  --card-label-usage: "Form labels and emphasised item names (transaction, holding, setting).";
+  --card-label-weight: 500;
+  --card-label-sm: 0.875rem;
+  --card-label-sm-leading: 1.25rem;
+  --card-label-sm-tracking: 0rem;
+  --card-label-md: 0.875rem;
+  --card-label-md-leading: 1.25rem;
+  --card-label-md-tracking: 0rem;
+  --card-label-lg: 0.875rem;
+  --card-label-lg-leading: 1.25rem;
+  --card-label-lg-tracking: 0rem;
+
+  /* card-caption — Secondary meta: dates, hints, helper text. */
+  --card-caption-usage: "Secondary meta: dates, hints, helper text.";
+  --card-caption-weight: 400;
+  --card-caption-sm: 0.75rem;
+  --card-caption-sm-leading: 1rem;
+  --card-caption-sm-tracking: 0rem;
+  --card-caption-md: 0.75rem;
+  --card-caption-md-leading: 1rem;
+  --card-caption-md-tracking: 0rem;
+  --card-caption-lg: 0.75rem;
+  --card-caption-lg-leading: 1rem;
+  --card-caption-lg-tracking: 0rem;
+
+  /* card-eyebrow — Uppercase overline above a value. */
+  --card-eyebrow-usage: "Uppercase overline above a value, e.g. 'UPCOMING'. Pair with the uppercase class.";
+  --card-eyebrow-weight: 500;
+  --card-eyebrow-sm: 0.6875rem;
+  --card-eyebrow-sm-leading: 1rem;
+  --card-eyebrow-sm-tracking: 0.0375rem;
+  --card-eyebrow-md: 0.75rem;
+  --card-eyebrow-md-leading: 1rem;
+  --card-eyebrow-md-tracking: 0.0375rem;
+  --card-eyebrow-lg: 0.75rem;
+  --card-eyebrow-lg-leading: 1rem;
+  --card-eyebrow-lg-tracking: 0.0375rem;
+
+  /* card-metric — Key numbers inside a card. */
+  --card-metric-usage: "Key numbers inside a card: balances, totals, readings.";
+  --card-metric-weight: 500;
+  --card-metric-sm: 1.25rem;
+  --card-metric-sm-leading: 1.75rem;
+  --card-metric-sm-tracking: -0.0125rem;
+  --card-metric-md: 1.375rem;
+  --card-metric-md-leading: 1.875rem;
+  --card-metric-md-tracking: -0.02rem;
+  --card-metric-lg: 1.5rem;
+  --card-metric-lg-leading: 2rem;
+  --card-metric-lg-tracking: -0.025rem;
+
+  /* card-metric-hero — The hero number a card is built around. */
+  --card-metric-hero-usage: "The single hero number a card is built around, e.g. claimable balance or the goal donut.";
+  --card-metric-hero-weight: 500;
+  --card-metric-hero-sm: 2.25rem;
+  --card-metric-hero-sm-leading: 2.5rem;
+  --card-metric-hero-sm-tracking: -0.045rem;
+  --card-metric-hero-md: 2.5rem;
+  --card-metric-hero-md-leading: 2.75rem;
+  --card-metric-hero-md-tracking: -0.05rem;
+  --card-metric-hero-lg: 3rem;
+  --card-metric-hero-lg-leading: 3.25rem;
+  --card-metric-hero-lg-tracking: -0.06rem;
+}
+
+.dark {
+  /* Plain brand on the dark ground is only 2.2:1, too low for small text.
+     A 60% brand / 40% white mix measures 6.2:1; the glint goes brighter. */
+  --brand-text: color-mix(in oklab, var(--brand) 60%, white);
+  --brand-shimmer: color-mix(in oklab, var(--brand) 20%, white);
+  --wave-1: var(--brand-text);
+  --wave-2: oklch(0.78 0.15 330);
+  --wave-3: oklch(0.82 0.13 60);
+  --wave-4: oklch(0.8 0.11 185);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.269 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.371 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: var(--color-blue-300);
+  --chart-2: var(--color-blue-500);
+  --chart-3: var(--color-blue-600);
+  --chart-4: var(--color-blue-700);
+  --chart-5: var(--color-blue-800);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-foreground);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.439 0 0);
+  --surface: oklch(0.2 0 0);
+  --surface-foreground: oklch(0.708 0 0);
+  --code: var(--surface);
+  --code-foreground: var(--surface-foreground);
+  --code-highlight: oklch(0.27 0 0);
+  --code-number: oklch(0.72 0 0);
+  --selection: var(--brand);
+  --selection-foreground: var(--brand-foreground);
+  /* Dark edges: the DM-ELEVATION-5 structure (top-edge highlight, inner
+     hairline, outer ring, four drops) at each token's strength. The inner
+     white hairline is what reads as the border on a dark ground. */
+  --surface-border:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.12),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.08), 0 3px 3px -1.5px rgba(0, 0, 0, 0.08),
+    0 6px 6px -3px rgba(0, 0, 0, 0.06), 0 12px 12px -6px rgba(0, 0, 0, 0.04);
+  --surface-border-hover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13), 0 0 0 1px rgba(0, 0, 0, 0.14),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.12), 0 3px 3px -1.5px rgba(0, 0, 0, 0.12),
+    0 6px 6px -3px rgba(0, 0, 0, 0.1), 0 12px 12px -6px rgba(0, 0, 0, 0.08);
+  --surface-elevated:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.32),
+    0 2px 2px -1px rgba(0, 0, 0, 0.24), 0 6px 6px -3px rgba(0, 0, 0, 0.24),
+    0 12px 12px -6px rgba(0, 0, 0, 0.24), 0 24px 24px -12px rgba(0, 0, 0, 0.28);
+  /* Floating (DM-ELEVATION-5, sticky / floating bar): a top-edge highlight and
+     inner hairline, an outer ring, then four drops doubling in distance. */
+  --surface-floating:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.16),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.18), 0 3px 3px -1.5px rgba(0, 0, 0, 0.18),
+    0 6px 6px -3px rgba(0, 0, 0, 0.18), 0 12px 12px -6px rgba(0, 0, 0, 0.18);
+  /* Card at rest: the floating stack with a softer highlight and lighter
+     drops. Hover lifts it to floating (same 7 layers, so it eases). */
+  --surface-card:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 0 0 1px rgba(0, 0, 0, 0.14),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.12), 0 3px 3px -1.5px rgba(0, 0, 0, 0.12),
+    0 6px 6px -3px rgba(0, 0, 0, 0.1), 0 12px 12px -6px rgba(0, 0, 0, 0.08);
+  --surface-card-hover: var(--surface-floating);
+  /* Primary button: same edge, black drops (a brand tint doesn't show on a
+     dark ground). */
+  --button-primary-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 0 1px color-mix(in oklab, var(--brand) 60%, black),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.18), 0 3px 3px -1.5px rgba(0, 0, 0, 0.18),
+    0 6px 6px -3px rgba(0, 0, 0, 0.18), 0 12px 12px -6px rgba(0, 0, 0, 0.18);
+  --button-primary-shadow-hover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 0 1px color-mix(in oklab, var(--brand) 60%, black),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.22), 0 3px 3px -1.5px rgba(0, 0, 0, 0.22),
+    0 6px 6px -3px rgba(0, 0, 0, 0.22), 0 12px 12px -6px rgba(0, 0, 0, 0.22);
+  --button-secondary-shadow: var(--surface-floating);
+  --button-secondary-shadow-hover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.2),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.22), 0 3px 3px -1.5px rgba(0, 0, 0, 0.22),
+    0 6px 6px -3px rgba(0, 0, 0, 0.22), 0 12px 12px -6px rgba(0, 0, 0, 0.22);
+  /* Device mockups, dark: the frame sits a step above the page (a frame
+     darker than the ground disappears into it), a lit metal rim (outer and
+     inner white rings) and a brighter top edge catch the light, and a faint
+     glow suggests light spilling from the screen. The deep drops keep it
+     grounded. */
+  --device-frame: oklch(0.2 0 0);
+  --device-stand: oklch(0.42 0 0);
+  --device-floor: rgba(0, 0, 0, 0.55);
+  --device-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.16), 0 2px 4px -1px rgba(0, 0, 0, 0.3),
+    0 12px 24px -8px rgba(0, 0, 0, 0.45), 0 32px 64px -20px rgba(0, 0, 0, 0.55),
+    0 0 120px -24px rgba(255, 255, 255, 0.07);
+  /* Card tray: bg-card already sits above the dark ground. */
+  --card-tray: var(--card);
+  /* Hero media tone — dimmer and calmer on the dark ground; near tiles sink
+     toward black instead of lifting toward white. */
+  --hero-media-saturation: 0.75;
+  --hero-media-brightness: 0.82;
+  --hero-media-contrast: 1;
+  --hero-media-near-brightness: 0.6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  ::selection {
+    @apply bg-selection text-selection-foreground;
+  }
+  html {
+    @apply overscroll-y-none scroll-smooth;
+  }
+  body {
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  [data-slot="layout"] {
+    @apply 3xl:p-2 3xl:fixed:p-0 overscroll-none;
+  }
+
+  @supports (font: -apple-system-body) and (-webkit-appearance: none) {
+    [data-wrapper] {
+      @apply min-[1800px]:border-t;
+    }
+  }
+
+  a:active,
+  button:active {
+    @apply opacity-60 md:opacity-100;
+  }
+}
+
+@utility border-grid {
+  @apply border-border/50 dark:border-border;
+}
+
+/* The highlighted plan's card on /pricing (components/pricing-plans.tsx, on
+   the shadcn Card through the design-admin KitCard), after the Pro card in
+   Figma "Pricing card03", in the primary colour: a glow from the top-left
+   corner only, fading out well before mid-card, and a 1px edge that is full
+   primary at the top-left and settles to a dim primary line elsewhere.
+
+   A plain class, deliberately outside Tailwind's layers: unlayered CSS
+   always beats layered utilities, so it reliably replaces the Card's own
+   bg-card and shadow-border (which are utilities) instead of depending on
+   utility order.
+
+   How: a transparent border, with three background layers. The glow and
+   the card colour fill the inside (padding-box); the edge gradient fills
+   the border-box behind them, so only the 1px border shows it.
+
+   Tuning: the glow's spread is its ellipse (75% wide, 45% tall from the
+   corner) and its strength the primary % beside it; the edge's bright
+   stretch is the first stops of the 135deg gradient (full at 0-15%, dim
+   from about 42%). */
+.card-highlight {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(
+        75% 45% at 0% 0%,
+        color-mix(in oklab, var(--primary) 22%, transparent),
+        transparent
+      )
+      padding-box,
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary) 15%,
+        color-mix(in oklab, var(--primary) 25%, transparent) 42%,
+        color-mix(in oklab, var(--primary) 20%, transparent)
+      )
+      border-box;
+  box-shadow: none;
+}
+
+/* Dark, matching the site's dark variant (.dark, but not inside .light). */
+.card-highlight:is(.dark *):not(:is(.dark .light, .dark .light *)) {
+  background:
+    radial-gradient(
+        75% 45% at 0% 0%,
+        color-mix(in oklab, var(--primary) 70%, transparent),
+        transparent
+      )
+      padding-box,
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary) 15%,
+        color-mix(in oklab, var(--primary) 35%, transparent) 42%,
+        color-mix(in oklab, var(--primary) 30%, transparent)
+      )
+      border-box;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+@utility section-soft {
+  @apply from-background to-surface/40 dark:bg-background 3xl:fixed:bg-none bg-linear-to-b;
+}
+
+@utility container-wrapper {
+  @apply 3xl:fixed:max-w-[calc(var(--breakpoint-2xl)+2rem)] mx-auto w-full px-2;
+}
+
+@utility container {
+  @apply 3xl:max-w-screen-2xl mx-auto max-w-350 px-4 lg:px-8;
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility border-ghost {
+  @apply after:border-border relative after:absolute after:inset-0 after:border after:mix-blend-darken dark:after:mix-blend-lighten;
+}
+
+@utility step {
+  counter-increment: step;
+
+  &:before {
+    @apply border-background bg-muted mr-2 inline-flex size-6 items-center justify-center rounded-full text-center -indent-px font-mono text-sm font-medium md:absolute md:-mt-1 md:-ml-12.5 md:size-9 md:border-4;
+    content: counter(step);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Easing gradient masks (https://larsenwork.com/easing-gradients/)
+
+   A linear fade has a visible hard edge where it starts and ends. These masks
+   sample the `ease-in-out` curve, cubic-bezier(0.42, 0, 0.58, 1), into 16
+   stops, so the fade leaves solid and arrives at transparent smoothly.
+   Regenerate the stops with the same curve if you change a start point.
+   --------------------------------------------------------------------------- */
+
+/* Radial: solid to 55% of the radius, eased out to transparent at the edge.
+   Used by the hero fog around the copy. */
+@utility mask-ease-radial {
+  mask-image: radial-gradient(
+    closest-side,
+    rgb(0 0 0 / 1) 55%,
+    rgb(0 0 0 / 0.991) 58%,
+    rgb(0 0 0 / 0.964) 61%,
+    rgb(0 0 0 / 0.918) 64%,
+    rgb(0 0 0 / 0.853) 67%,
+    rgb(0 0 0 / 0.768) 70%,
+    rgb(0 0 0 / 0.668) 73%,
+    rgb(0 0 0 / 0.557) 76%,
+    rgb(0 0 0 / 0.443) 79%,
+    rgb(0 0 0 / 0.332) 82%,
+    rgb(0 0 0 / 0.232) 85%,
+    rgb(0 0 0 / 0.147) 88%,
+    rgb(0 0 0 / 0.082) 91%,
+    rgb(0 0 0 / 0.036) 94%,
+    rgb(0 0 0 / 0.009) 97%,
+    rgb(0 0 0 / 0) 100%
+  );
+}
+
+/* Linear: solid to 60%, eased out to transparent at the bottom edge.
+   Used to fade the hero image wall into the page. */
+/* Frame: eased fades on all four edges of a full-bleed layer — left/right over
+   the outer 8%/10%, the top over 6% (so nothing runs under the header), and the
+   bottom from 60%. Two eased gradients, intersected. Used by the hero wall. */
+@utility mask-ease-frame {
+  mask-image:
+    linear-gradient(
+      to right,
+      rgb(0 0 0 / 0) 0%,
+      rgb(0 0 0 / 0.024) 0.9%,
+      rgb(0 0 0 / 0.101) 1.8%,
+      rgb(0 0 0 / 0.232) 2.7%,
+      rgb(0 0 0 / 0.405) 3.6%,
+      rgb(0 0 0 / 0.595) 4.4%,
+      rgb(0 0 0 / 0.768) 5.3%,
+      rgb(0 0 0 / 0.899) 6.2%,
+      rgb(0 0 0 / 0.976) 7.1%,
+      rgb(0 0 0 / 1) 8%,
+      rgb(0 0 0 / 1) 90%,
+      rgb(0 0 0 / 0.976) 91.1%,
+      rgb(0 0 0 / 0.899) 92.2%,
+      rgb(0 0 0 / 0.768) 93.3%,
+      rgb(0 0 0 / 0.595) 94.4%,
+      rgb(0 0 0 / 0.405) 95.6%,
+      rgb(0 0 0 / 0.232) 96.7%,
+      rgb(0 0 0 / 0.101) 97.8%,
+      rgb(0 0 0 / 0.024) 98.9%,
+      rgb(0 0 0 / 0) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0) 0%,
+      rgb(0 0 0 / 0.024) 0.7%,
+      rgb(0 0 0 / 0.101) 1.3%,
+      rgb(0 0 0 / 0.232) 2%,
+      rgb(0 0 0 / 0.405) 2.7%,
+      rgb(0 0 0 / 0.595) 3.3%,
+      rgb(0 0 0 / 0.768) 4%,
+      rgb(0 0 0 / 0.899) 4.7%,
+      rgb(0 0 0 / 0.976) 5.3%,
+      rgb(0 0 0 / 1) 6%,
+      rgb(0 0 0 / 1) 60%,
+      rgb(0 0 0 / 0.976) 64.4%,
+      rgb(0 0 0 / 0.899) 68.9%,
+      rgb(0 0 0 / 0.768) 73.3%,
+      rgb(0 0 0 / 0.595) 77.8%,
+      rgb(0 0 0 / 0.405) 82.2%,
+      rgb(0 0 0 / 0.232) 86.7%,
+      rgb(0 0 0 / 0.101) 91.1%,
+      rgb(0 0 0 / 0.024) 95.6%,
+      rgb(0 0 0 / 0) 100%
+    );
+  mask-composite: intersect;
+}
+
+/* Hero media tone. Applied to each hero photo (not the tile — Motion animates
+   the tile's own `filter` during the reveal). The tile sets --hero-depth from
+   0 (next to the copy) to 1 (far edge); the --hero-media-* tokens above give
+   the wall-wide pull and the near-copy values per theme. */
+@utility hero-media-tone {
+  filter: saturate(
+      calc(
+        var(--hero-media-saturation) *
+          (
+            var(--hero-media-near-saturation) +
+              (1 - var(--hero-media-near-saturation)) * var(--hero-depth, 1)
+          )
+      )
+    )
+    brightness(
+      calc(
+        var(--hero-media-brightness) *
+          (
+            var(--hero-media-near-brightness) +
+              (1 - var(--hero-media-near-brightness)) * var(--hero-depth, 1)
+          )
+      )
+    )
+    contrast(var(--hero-media-contrast));
+}
+
+@utility mask-ease-bottom {
+  mask-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 1) 60%,
+    rgb(0 0 0 / 0.991) 62.7%,
+    rgb(0 0 0 / 0.964) 65.3%,
+    rgb(0 0 0 / 0.918) 68%,
+    rgb(0 0 0 / 0.853) 70.7%,
+    rgb(0 0 0 / 0.768) 73.3%,
+    rgb(0 0 0 / 0.668) 76%,
+    rgb(0 0 0 / 0.557) 78.7%,
+    rgb(0 0 0 / 0.443) 81.3%,
+    rgb(0 0 0 / 0.332) 84%,
+    rgb(0 0 0 / 0.232) 86.7%,
+    rgb(0 0 0 / 0.147) 89.3%,
+    rgb(0 0 0 / 0.082) 92%,
+    rgb(0 0 0 / 0.036) 94.7%,
+    rgb(0 0 0 / 0.009) 97.3%,
+    rgb(0 0 0 / 0) 100%
+  );
+}
+
+/* Scroll fades: content at a scrolling element's edge fades out under a
+   real mask of a FIXED size. The class goes on the element that scrolls.
+
+     scroll-fade-t          the top edge
+     scroll-fade-b          the bottom edge
+     scroll-fade-y          both
+     --scroll-fade-size     how far in the top fade reaches (default 4.5rem)
+     --scroll-fade-clear    a band at the very top where nothing shows, so
+                            content never touches the edge (default 0.5rem)
+     --scroll-fade-b-size   how far in the bottom fade reaches (default: the
+                            top's size)
+                            Set any with a class beside it:
+                            [--scroll-fade-size:2.5rem]
+
+   The sizes never change. Only the strength does, with the scroll (CSS
+   scroll-driven animations, no JavaScript):
+     top      off at the very top, so the first row isn't touched; full
+              once the element has scrolled 1.5rem
+     bottom   on while there's more below; it clears over the last 1.5rem,
+              and is off when there's nothing to scroll
+
+   The two edges say different things, so they ramp differently:
+     top      eased (the curve of mask-ease-bottom): what's leaving drops
+              away quickly instead of lingering half-visible
+     bottom   a straight ramp from the edge, with no clear band: the next
+              row stays partly readable, cut by the edge, which is the hint
+              that there's more. Make it about one and a half rows tall and
+              some text is always showing, wherever the rows fall.
+
+   Only where scroll-driven animations exist. Elsewhere the edge is hard.
+
+   Used by the library sidebar's list (browse-sidebar.tsx, CONTENT). */
+
+@property --scroll-fade-on {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --scroll-fade-b-on {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes scroll-fade-on {
+  from {
+    --scroll-fade-on: 0;
+  }
+  to {
+    --scroll-fade-on: 1;
+  }
+}
+
+@keyframes scroll-fade-b-off {
+  from {
+    --scroll-fade-b-on: 1;
+  }
+  to {
+    --scroll-fade-b-on: 0;
+  }
+}
+
+@utility scroll-fade-t {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on))) 0,
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 1))
+        var(--scroll-fade-clear, 0.5rem),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.991))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.0667
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.964))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.1333
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.918))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.2
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.853))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.2667
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.768))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.3333
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.668))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.4
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.557))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.4667
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.443))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.5333
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.332))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.6
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.232))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.6667
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.147))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.7333
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.082))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.8
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.036))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.8667
+        ),
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.009))
+        calc(
+          var(--scroll-fade-clear, 0.5rem) +
+            (
+              var(--scroll-fade-size, 4.5rem) - var(--scroll-fade-clear, 0.5rem)
+            ) *
+            0.9333
+        ),
+      rgb(0 0 0 / 1) var(--scroll-fade-size, 4.5rem)
+    );
+    animation: scroll-fade-on linear both;
+    animation-timeline: scroll(self block);
+    animation-range: 0 1.5rem;
+  }
+}
+
+@utility scroll-fade-b {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      to top,
+      rgb(0 0 0 / calc(1 - var(--scroll-fade-b-on))) 0,
+      rgb(0 0 0 / 1) var(--scroll-fade-b-size, var(--scroll-fade-size, 4.5rem))
+    );
+    animation: scroll-fade-b-off linear both;
+    animation-timeline: scroll(self block);
+    animation-range: calc(100% - 1.5rem) 100%;
+  }
+}
+
+@utility scroll-fade-y {
+  @supports (animation-timeline: scroll()) {
+    mask-image:
+      linear-gradient(
+        to bottom,
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on))) 0,
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 1))
+          var(--scroll-fade-clear, 0.5rem),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.991))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.0667
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.964))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.1333
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.918))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.2
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.853))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.2667
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.768))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.3333
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.668))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.4
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.557))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.4667
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.443))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.5333
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.332))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.6
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.232))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.6667
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.147))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.7333
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.082))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.8
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.036))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.8667
+          ),
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-on) * 0.009))
+          calc(
+            var(--scroll-fade-clear, 0.5rem) +
+              (
+                var(--scroll-fade-size, 4.5rem) -
+                  var(--scroll-fade-clear, 0.5rem)
+              ) *
+              0.9333
+          ),
+        rgb(0 0 0 / 1) var(--scroll-fade-size, 4.5rem)
+      ),
+      linear-gradient(
+        to top,
+        rgb(0 0 0 / calc(1 - var(--scroll-fade-b-on))) 0,
+        rgb(0 0 0 / 1)
+          var(--scroll-fade-b-size, var(--scroll-fade-size, 4.5rem))
+      );
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+    animation:
+      scroll-fade-on linear both,
+      scroll-fade-b-off linear both;
+    animation-timeline: scroll(self block), scroll(self block);
+    animation-range:
+      0 1.5rem,
+      calc(100% - 1.5rem) 100%;
+  }
+}
+
+@utility extend-touch-target {
+  @media (pointer: coarse) {
+    @apply relative touch-manipulation after:absolute after:-inset-2;
+  }
+}
+
+@layer components {
+  /* One letter of the hero eyebrow. --i is its index, set inline. The first
+     pass waits until the hero intro has settled (~2.2s); after that the glint
+     returns every 5s. Ease-in-out: the letters are already on screen. */
+  .hero-eyebrow-letter {
+    display: inline-block;
+    color: var(--brand-text);
+    animation: hero-eyebrow-glint 5s ease-in-out infinite;
+    animation-delay: calc(2.2s + var(--i) * 70ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-eyebrow-letter {
+      animation: none;
+    }
+  }
+
+  /* "Coming soon" — a colour wave rolls through the letters: each one bobs
+     on a sine and cycles --wave-1…4, a step behind its left neighbour. The
+     negative delay starts it mid-wave, so it's never flat on first paint. */
+  .coming-soon-letter {
+    display: inline-block;
+    color: var(--wave-1);
+    animation: coming-soon-wave 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -120ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .coming-soon-letter {
+      animation: none;
+    }
+  }
+
+  .steps {
+    &:first-child {
+      @apply mt-0!;
+    }
+
+    &:first-child > h3:first-child {
+      @apply mt-0!;
+    }
+
+    > h3 {
+      @apply mt-8!;
+    }
+
+    > h3 + p {
+      @apply mt-2!;
+    }
+  }
+
+  [data-rehype-pretty-code-figure] {
+    background-color: var(--color-code);
+    color: var(--color-code-foreground);
+    border-radius: var(--radius-lg);
+    border-width: 0px;
+    border-color: var(--border);
+    margin-top: calc(var(--spacing) * 6);
+    overflow: hidden;
+    font-size: var(--text-sm);
+    outline: none;
+    position: relative;
+    @apply -mx-1 md:-mx-1;
+
+    &:has([data-rehype-pretty-code-title]) [data-slot="copy-button"] {
+      top: calc(var(--spacing) * 1.5) !important;
+    }
+  }
+
+  [data-rehype-pretty-code-title] {
+    border-bottom: color-mix(in oklab, var(--border) 30%, transparent);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    padding-block: calc(var(--spacing) * 2.5);
+    padding-inline: calc(var(--spacing) * 4);
+    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+    color: var(--color-code-foreground);
+  }
+
+  [data-line-numbers] {
+    display: grid;
+    min-width: 100%;
+    white-space: pre;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    counter-reset: line;
+    box-decoration-break: clone;
+  }
+
+  [data-line-numbers] [data-line]::before {
+    font-size: var(--text-sm);
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: calc(var(--spacing) * 16);
+    padding-right: calc(var(--spacing) * 6);
+    text-align: right;
+    color: var(--color-code-number);
+    background-color: var(--color-code);
+    position: sticky;
+    left: 0;
+  }
+
+  [data-line-numbers] [data-highlighted-line][data-line]::before {
+    background-color: var(--color-code-highlight);
+  }
+
+  [data-line] {
+    padding-top: calc(var(--spacing) * 0.5);
+    padding-bottom: calc(var(--spacing) * 0.5);
+    min-height: calc(var(--spacing) * 1);
+    width: 100%;
+    display: inline-block;
+  }
+
+  [data-line] span {
+    color: var(--shiki-light);
+
+    @variant dark {
+      color: var(--shiki-dark) !important;
+    }
+  }
+
+  [data-highlighted-line],
+  [data-highlighted-chars] {
+    position: relative;
+    background-color: var(--color-code-highlight);
+  }
+
+  [data-highlighted-line] {
+    &:after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2px;
+      height: 100%;
+      content: "";
+      background-color: color-mix(
+        in oklab,
+        var(--muted-foreground) 50%,
+        transparent
+      );
+    }
+  }
+
+  [data-highlighted-chars] {
+    border-radius: var(--radius-sm);
+    padding-inline: 0.3rem;
+    padding-block: 0.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+}
+
+:root {
+  --duration-exit: 150ms;
+  --duration-enter: 210ms;
+  /* On-screen morphs (view-transition groups). Under 300ms, per the
+     animation guidelines. */
+  --duration-move: 280ms;
+  /* Motion curves, the same in both themes.
+     motion-ease-out: things entering or responding (menus, dialogs, hover
+     lifts, presses). A stronger ease-out than CSS's (0, 0, 0.58, 1): it moves
+     almost at once, so the UI feels responsive, then settles softly.
+     motion-ease-in-out: things already on screen moving to a new place. */
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  /* Site icons: Hugeicons through components/icon.tsx, for craftUI's own UI
+     only (never the registry components, which ship their own icons).
+     Three sizes, rem at 16px. The stroke is in the icon's 24-unit grid, so
+     the drawn line stays proportional to the icon's size:
+     size × stroke ÷ 24 = 1px at 16px, 1.25px at 20px, 1.5px at 24px.
+     Raise --icon-stroke for bolder icons everywhere at once. */
+  --icon-size-sm: 1rem;
+  --icon-size-md: 1.25rem;
+  --icon-size-lg: 1.5rem;
+  --icon-stroke: 1.5;
+}
+
+/* The site icon's stroke (components/icon.tsx). CSS wins over the
+   stroke-width attribute Hugeicons writes on each shape, so the token rules. */
+@utility site-icon {
+  & :where(path, circle, rect, line, polyline, polygon, ellipse) {
+    stroke-width: var(--icon-stroke);
+  }
+}
+
+/* Hero eyebrow — one glint travels across the brand name: each letter lifts
+   slightly and brightens to --brand-shimmer in turn (shimmer + wave in one
+   pass), then rests. Transform for the lift, colour for the glint; the text
+   itself stays --brand-text, so it reads as brand even at rest. */
+@keyframes hero-eyebrow-glint {
+  0%,
+  12%,
+  100% {
+    color: var(--brand-text);
+    transform: translateY(0);
+  }
+  6% {
+    color: var(--brand-shimmer);
+    transform: translateY(-0.12rem);
+  }
+}
+
+/* "Coming soon" colour wave (.coming-soon-letter). */
+@keyframes coming-soon-wave {
+  0%,
+  100% {
+    color: var(--wave-1);
+    transform: translateY(0);
+  }
+  25% {
+    color: var(--wave-2);
+    transform: translateY(-0.125rem);
+  }
+  50% {
+    color: var(--wave-3);
+    transform: translateY(0);
+  }
+  75% {
+    color: var(--wave-4);
+    transform: translateY(0.125rem);
+  }
+}
+
+/* Hero image wall — slow drift along its tilted plane. */
+@keyframes hero-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-8%, -6%, 0);
+  }
+}
+
+@keyframes fade {
+  from {
+    filter: blur(3px);
+    opacity: 0;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+@keyframes slide-y {
+  from {
+    transform: translateY(var(--slide-y-offset, 10px));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-down {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes scale-up {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+
+/* Page transitions (React <ViewTransition>, see components/page-transition.tsx).
+   One timeline for every variant, following the animation guidelines:
+   - the old page leaves in --duration-exit (150ms), fading and moving
+     together, ease-out (never ease-in: a slow start reads as lag);
+   - the new page then arrives in --duration-enter (210ms), fading and moving
+     together, ease-out, starting as the old one finishes;
+   - --motion-ease-out, not CSS's weaker `ease-out`, so both start at once.
+   The slide is 32px: short travel for a short duration. (/homepage-new
+   doesn't use these: its content swaps in place and only its rail animates,
+   see browse-rail.tsx.) */
+::view-transition-old(.fade-out) {
+  animation: var(--duration-exit) var(--motion-ease-out) both fade reverse;
+}
+::view-transition-new(.fade-in) {
+  animation: var(--duration-enter) var(--motion-ease-out) var(--duration-exit)
+    both fade;
+}
+
+::view-transition-old(.slide-down) {
+  animation:
+    var(--duration-exit) var(--motion-ease-out) both fade reverse,
+    var(--duration-exit) var(--motion-ease-out) both slide-y reverse;
+}
+::view-transition-new(.slide-up) {
+  animation:
+    var(--duration-enter) var(--motion-ease-out) var(--duration-exit) both fade,
+    var(--duration-enter) var(--motion-ease-out) var(--duration-exit) both
+      slide-y;
+}
+
+::view-transition-new(.slide-from-right),
+::view-transition-new(.nav-forward) {
+  --slide-offset: 32px;
+  animation:
+    var(--duration-enter) var(--motion-ease-out) var(--duration-exit) both fade,
+    var(--duration-enter) var(--motion-ease-out) var(--duration-exit) both slide;
+}
+::view-transition-old(.slide-to-left),
+::view-transition-old(.nav-forward) {
+  --slide-offset: -32px;
+  animation:
+    var(--duration-exit) var(--motion-ease-out) both fade reverse,
+    var(--duration-exit) var(--motion-ease-out) both slide reverse;
+}
+
+::view-transition-new(.slide-from-left),
+::view-transition-new(.nav-back) {
+  --slide-offset: -32px;
+  animation:
+    var(--duration-enter) var(--motion-ease-out) var(--duration-exit) both fade,
+    var(--duration-enter) var(--motion-ease-out) var(--duration-exit) both slide;
+}
+::view-transition-old(.slide-to-right),
+::view-transition-old(.nav-back) {
+  --slide-offset: 32px;
+  animation:
+    var(--duration-exit) var(--motion-ease-out) both fade reverse,
+    var(--duration-exit) var(--motion-ease-out) both slide reverse;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--duration-move);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+::view-transition-group(.text-morph) {
+  animation-duration: var(--duration-move);
+}
+::view-transition-old(.text-morph) {
+  display: none;
+}
+::view-transition-new(.text-morph) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-old(.scale-out) {
+  animation: var(--duration-exit) ease-in scale-down;
+}
+::view-transition-new(.scale-in) {
+  animation: var(--duration-enter) ease-out var(--duration-exit) both scale-up;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-group(site-footer) {
+  animation: none;
+  z-index: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   BRAND BEAM: the light round the price banner
+   (components/item-details/brand-beam.tsx). A conic gradient on a
+   square that only rotates, seen through a 2px ring mask over the card's
+   edge (.brand-beam-ring) and, blurred 6px, behind the card
+   (.brand-beam-glow): a halo about 6px wide, small enough to fit the
+   10px the browse panel leaves round its cards, which clip anything
+   wider (a 16px halo was cut there; a band inside the card showed a hard
+   inner edge).
+
+   Colours: the tail fades in over the last 45% of the turn, then the
+   brand colour, then a lighter head. On dark the brand indigo is too deep
+   to read, so the whole light shifts toward white there.
+   ───────────────────────────────────────────────────────── */
+
+@keyframes brand-beam-turn {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+
+@layer components {
+  .brand-beam {
+    --beam-rest: color-mix(in oklch, var(--brand) 22%, transparent);
+    --beam-tail: var(--brand);
+    --beam-head: color-mix(in oklch, var(--brand) 55%, white);
+    --beam-glow: 0.7;
+  }
+  .dark .brand-beam {
+    --beam-rest: color-mix(in oklch, var(--brand) 55%, transparent);
+    --beam-tail: color-mix(in oklch, var(--brand) 45%, white);
+    --beam-head: color-mix(in oklch, var(--brand) 12%, white);
+    --beam-glow: 0.6;
+  }
+
+  .brand-beam-spin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: conic-gradient(
+      from 0turn,
+      transparent 0turn 0.55turn,
+      color-mix(in oklch, var(--beam-tail) 40%, transparent) 0.8turn,
+      var(--beam-tail) 0.95turn,
+      var(--beam-head) 1turn
+    );
+    animation: brand-beam-turn 6s linear infinite;
+  }
+  .brand-beam[data-paused] .brand-beam-spin {
+    animation-play-state: paused;
+  }
+
+  /* 2px over the card's edge: the resting brand tint, with the light
+     running through it. Shows only between its padding and its border. */
+  .brand-beam-ring {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    padding: 2px;
+    border-radius: inherit;
+    background: var(--beam-rest);
+    pointer-events: none;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  /* The light, blurred 6px, behind the card: only the halo past the
+     card's edge shows (the card is opaque). */
+  .brand-beam-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    opacity: var(--beam-glow);
+    filter: blur(6px);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-beam-glow {
+      display: none;
+    }
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   BEAM VARIANTS (prototype): the price banner's light, five ways
+   (components/item-details/beam-variants.tsx, compared on
+   /prototypes/banner-beam). One brand gradient for all of them:
+   --beam-a indigo → --beam-b violet → --beam-c light indigo, lighter on
+   dark so it reads on a dark card. Everything is drawn inside the card
+   and clipped to its corners.
+   ───────────────────────────────────────────────────────── */
+
+@layer components {
+  .beam-variant {
+    --beam-a: var(--brand);
+    --beam-b: oklch(0.55 0.22 295);
+    --beam-c: color-mix(in oklch, var(--brand) 40%, white);
+    --beam-rest: color-mix(in oklch, var(--brand) 22%, transparent);
+    --beam-bloom: 0.95;
+  }
+  .dark .beam-variant {
+    --beam-a: color-mix(in oklch, var(--brand) 60%, white);
+    --beam-b: oklch(0.72 0.17 295);
+    --beam-c: color-mix(in oklch, var(--brand) 15%, white);
+    --beam-rest: color-mix(in oklch, var(--brand) 45%, transparent);
+    --beam-bloom: 0.75;
+  }
+
+  /* The travelling light: a conic gradient on a square the card's
+     diagonal wide, only rotating. */
+  .beam-variant-spin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: conic-gradient(
+      from 0turn,
+      transparent 0turn 0.5turn,
+      color-mix(in oklch, var(--beam-a) 30%, transparent) 0.7turn,
+      var(--beam-a) 0.85turn,
+      var(--beam-b) 0.94turn,
+      var(--beam-c) 1turn
+    );
+    animation: brand-beam-turn 6s linear infinite;
+  }
+  .beam-variant[data-paused] .beam-variant-spin {
+    animation-play-state: paused;
+  }
+
+  /* Everything inside the card, cut at its corners. */
+  .beam-variant-clip {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    clip-path: inset(0 round var(--card-tray-radius));
+    pointer-events: none;
+  }
+
+  /* The bloom: a 16px band inside the edge, blurred 18px, so it fades
+     inward from the edge. */
+  .beam-variant-bloom {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: var(--beam-bloom);
+    filter: blur(18px);
+  }
+  .beam-variant-band {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    padding: 16px;
+    border-radius: inherit;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  /* Film grain over the bloom (after the blur): the light breaks into
+     specks, like the footer's wordmark. */
+  .beam-variant-grain {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.4 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mask-size: 180px 180px;
+    opacity: calc(var(--beam-bloom) + 0.3);
+  }
+
+  /* The line: 1.5px over the edge, the resting tint with the light's
+     head running through it. */
+  .beam-variant-line {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: var(--beam-rest);
+    pointer-events: none;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  /* The dither: strongest at the edges, gone 28px in from each, so it
+     stays in the card's padding, clear of the words. */
+  .beam-variant-edge-fade {
+    mask:
+      linear-gradient(
+        to right,
+        #000,
+        transparent 28px,
+        transparent calc(100% - 28px),
+        #000
+      ),
+      linear-gradient(
+        to bottom,
+        #000,
+        transparent 28px,
+        transparent calc(100% - 28px),
+        #000
+      );
+    mask-composite: add;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   BRAND LIGHT: the price banner's smoke rim
+   (components/item-details/smoke-rim.tsx). The brand gradient the
+   shader is painted in: --beam-a indigo → --beam-b violet → --beam-c
+   light indigo, lighter on dark so it reads on a dark card. The shader
+   reads them as hex (useBrandLight). Drawn inside the card and clipped
+   to its corners.
+   ───────────────────────────────────────────────────────── */
+
+@layer components {
+  .brand-light {
+    --beam-a: var(--brand);
+    --beam-b: oklch(0.55 0.22 295);
+    --beam-c: color-mix(in oklch, var(--brand) 40%, white);
+  }
+  .dark .brand-light {
+    --beam-a: color-mix(in oklch, var(--brand) 60%, white);
+    --beam-b: oklch(0.72 0.17 295);
+    --beam-c: color-mix(in oklch, var(--brand) 15%, white);
+  }
+
+  .brand-light-clip {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    clip-path: inset(0 round var(--card-tray-radius));
+    pointer-events: none;
+  }
+}

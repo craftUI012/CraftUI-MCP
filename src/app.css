@@ -1,0 +1,4 @@
+/* craftUI's styles (copied by brand:sync), then the fonts that stand in for
+   next/font. */
+@import "../styles/globals.css";
+@import "../shims/fonts.css";

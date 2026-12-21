@@ -1,0 +1,34 @@
+{
+  "$comment": "craftUI files copied here byte for byte by scripts/brand-sync.mjs. roots: where copying starts (their imports come along). owned: files this project writes itself in craftUI's shape (never copied). shimmed: next/* imports that shims/ stands in for.",
+  "source": "../craftUI-Pro",
+  "roots": [
+    "postcss.config.mjs",
+    "styles/globals.css",
+    "lib/fonts.ts",
+    "lib/utils.ts",
+    "components/icon.tsx",
+    "components/icons.tsx",
+    "components/logo.tsx",
+    "components/theme-provider.tsx",
+    "components/mode-switcher.tsx",
+    "components/ui/button.tsx",
+    "components/ui/badge.tsx",
+    "components/ui/card.tsx",
+    "components/ui/kbd.tsx",
+    "components/ui/separator.tsx",
+    "components/ui/tabs.tsx",
+    "components/ui/tooltip.tsx",
+    "components/ui/sonner.tsx"
+  ],
+  "owned": [
+    "constants/site.ts",
+    "constants/routes.ts",
+    "constants/links.ts"
+  ],
+  "shimmed": [
+    "next/link",
+    "next/navigation",
+    "next/image",
+    "next/font/google"
+  ]
+}

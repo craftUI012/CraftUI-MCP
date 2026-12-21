@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "craftui-mcp",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+  // The craftUI site, through its Internal entrypoint (craftUI-Pro/worker.ts):
+  // the catalog, item files and sign-in handoffs. Worker to Worker, never
+  // over the public internet.
+  "services": [
+    { "binding": "CRAFTUI", "service": "craftui", "entrypoint": "Internal" }
+  ]
+}
