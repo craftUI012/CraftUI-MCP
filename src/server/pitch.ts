@@ -1,7 +1,7 @@
 import type { Catalog, CatalogItem, Pricing } from "./types";
 
 export const OPEN_URL = "https://mcp.craftui.space/mcp";
-export const BUYER_URL = "https://mcp.craftui.space/mcp/buyer";
+export const PRO_URL = "https://mcp.craftui.space/mcp/pro";
 
 // What a paid item looks like to someone without access: what it is, where
 // to try it free, what buying unlocks, the real prices and the launch line,
@@ -99,7 +99,7 @@ export const pitch = (
   if (reason === "not_signed_in") {
     lines.push(
       "",
-      `Already bought it? Connect the buyer address instead, ${BUYER_URL} (the editor asks to sign in once), then call get_item again.`
+      `Already bought it? Connect craftUI-Pro instead, ${PRO_URL} (the editor asks to sign in once), then call get_item again.`
     );
   }
   if (alternatives.length > 0) {

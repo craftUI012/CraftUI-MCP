@@ -4,7 +4,7 @@ import { handleMcp } from "@/src/server/handle";
 
 // The open MCP endpoint, https://mcp.craftui.space/mcp: free items, search,
 // pricing, the pitch for paid items. No sign-in. Buyers connect
-// /mcp/buyer instead (src/server.ts), which adds their paid items.
+// craftUI-Pro, /mcp/pro, instead (src/server.ts), which adds their paid items.
 
 export const Route = createFileRoute("/mcp")({
   server: {

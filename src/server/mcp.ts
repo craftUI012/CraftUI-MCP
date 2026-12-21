@@ -9,7 +9,7 @@ import { CraftuiUnavailable, fetchAccess, fetchItem } from "./craftui";
 import { tweakGuide } from "./design-notes";
 import type { Caller, ToolEvent } from "./events";
 import { record } from "./events";
-import { BUYER_URL, buyUrl, OPEN_URL, pitch, plansLine } from "./pitch";
+import { buyUrl, OPEN_URL, pitch, plansLine, PRO_URL } from "./pitch";
 import type { FilterName } from "./search";
 import { allowedValues, search } from "./search";
 import type { BuyerProps } from "./signin";
@@ -40,9 +40,9 @@ Workflow:
 
 Free items come with everything. Paid items need a craftUI plan: get_item explains what a plan unlocks, and get_pricing lists the plans.`;
 
-const OPEN_NOTE = `\n\nThis is the open address (${OPEN_URL}), with no sign-in, so paid items show what a plan unlocks instead of their code. Buyers connect ${BUYER_URL} instead: the editor asks them to sign in to craftUI once, and paid items they own then come with their code.`;
+const OPEN_NOTE = `\n\nThis is the open address (${OPEN_URL}), with no sign-in, so paid items show what a plan unlocks instead of their code. Buyers connect craftUI-Pro instead, ${PRO_URL}: the editor asks them to sign in to craftUI once, and paid items their plan covers then come with their code.`;
 
-const BUYER_NOTE = `\n\nThe user is signed in to craftUI on this address (${BUYER_URL}): get_item returns the code of every paid item their plan covers, and my_access shows their plan.`;
+const PRO_NOTE = `\n\nThis is craftUI-Pro (${PRO_URL}) and the user is signed in to craftUI: get_item returns the code of every paid item their plan covers, and my_access shows their plan.`;
 
 // --- Input fields shared by several tools ---------------------------------
 
@@ -167,12 +167,12 @@ const setupOf = (input: Setup) => ({
 export const buildServer = (caller: Caller, buyer: BuyerProps | null) => {
   const server = new McpServer(
     {
-      name: "craftui",
-      title: "craftUI",
+      name: buyer ? "craftui-pro" : "craftui",
+      title: buyer ? "craftUI-Pro" : "craftUI",
       version: "0.1.0",
       websiteUrl: CRAFTUI_ORIGIN,
     },
-    { instructions: INSTRUCTIONS + (buyer ? BUYER_NOTE : OPEN_NOTE) }
+    { instructions: INSTRUCTIONS + (buyer ? PRO_NOTE : OPEN_NOTE) }
   );
 
   // Runs a tool, then records its event; a site outage becomes one clear

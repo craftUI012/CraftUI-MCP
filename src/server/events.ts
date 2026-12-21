@@ -14,7 +14,7 @@ const TEXT_LIMIT = 500;
 export interface Caller {
   client: string | null;
   clientVersion: string | null;
-  /** The signed-in buyer's craftUI user ID (/mcp/buyer); null on /mcp. */
+  /** The signed-in buyer's craftUI user ID (/mcp/pro); null on /mcp. */
   userId: string | null;
   /** A daily, one-way ID for "same caller", so calls string into a journey. */
   visitor: string;

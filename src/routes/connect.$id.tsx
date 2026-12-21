@@ -7,9 +7,9 @@ import { CRAFTUI_ORIGIN, SITE } from "@/constants/site";
 import { TYPE } from "@/constants/typography";
 import { cn } from "@/lib/utils";
 
-// The consent page of buyer sign-in (src/server/signin.ts): which app is
-// asking, where it sends the user back to, and one button on to craftUI's
-// usual sign-in. Also where every sign-in problem lands (?error=).
+// The consent page of craftUI-Pro sign-in (src/server/signin.ts): which app
+// is asking, what it gets, where it sends the user back to, then Continue
+// (craftUI's usual sign-in) or Cancel (back to the editor, denied). Also where every sign-in problem lands (?error=).
 
 type Problem = "expired" | "failed" | "no_plan";
 
@@ -40,16 +40,27 @@ const PROBLEMS: Record<Problem, { body: string; title: string }> = {
     title: "Sign-in didn't finish",
   },
   no_plan: {
-    body: "This address is for craftUI buyers. Your account has no plan or purchase yet. Free items work without signing in at the open address below; a plan unlocks every paid item here.",
+    body: "craftUI-Pro is for craftUI buyers. Your account has no plan or purchase yet. Free items work without signing in at the open address below; a plan unlocks every paid item here.",
     title: "No craftUI plan on this account",
   },
 };
+
+// Editors add the server's name in brackets: "Claude Code (craftUI-Pro)".
+const appNameOf = (clientName: string) =>
+  clientName.replace(/\s*\([^)]*\)\s*$/, "") || clientName;
+
+// An editor on this machine listens on localhost for the answer; naming its
+// port means nothing to people, so say what it is. A real website is named.
+const isLocal = (host: string) =>
+  /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host);
 
 const ConnectPage = () => {
   const { id } = Route.useParams();
   const { error } = Route.useSearch();
   const data = Route.useLoaderData();
   const problem = error ?? (data.clientName ? null : "expired");
+  const appName = appNameOf(data.clientName ?? "");
+  const local = isLocal(data.redirectHost ?? "");
 
   return (
     <div className="bg-background min-h-svh">
@@ -89,26 +100,47 @@ const ConnectPage = () => {
         ) : (
           <>
             <h1 className={cn(TYPE.headingSection, "font-medium")}>
-              Sign in to use your craftUI items in {data.clientName}
+              {appName} wants to use your craftUI plan
             </h1>
-            <p className={cn(TYPE.pageLead, "text-muted-foreground")}>
-              {data.clientName} will get the code and design notes of the
-              paid items your plan covers, and see which plan you have.
-              Nothing else on your account.
-            </p>
+            <div className="flex flex-col gap-3">
+              <p className={cn(TYPE.pageLead, "text-muted-foreground")}>
+                Once you sign in, {appName} can:
+              </p>
+              <ul className={cn(TYPE.pageLead, "flex flex-col gap-2")}>
+                <li>Get the code and design notes of the paid items your plan covers</li>
+                <li>See which plan you have and when it renews</li>
+              </ul>
+              <p className={cn(TYPE.pageLead, "text-muted-foreground")}>
+                Your email and payment details stay with craftUI.
+              </p>
+            </div>
             <p className="text-muted-foreground">
-              After signing in you go back to{" "}
-              <strong className="text-foreground font-medium">
-                {data.redirectHost}
-              </strong>
-              . Only continue if you started this from your editor.
+              {local ? (
+                "You'll sign in on craftui.space, then go back to your editor on this computer."
+              ) : (
+                <>
+                  You'll sign in on craftui.space, then go back to{" "}
+                  <strong className="text-foreground font-medium">
+                    {data.redirectHost}
+                  </strong>
+                  . Only continue if you started this from {appName}.
+                </>
+              )}
             </p>
-            <form action="/authorize/continue" method="post">
-              <input name="id" type="hidden" value={id} />
-              <Button size="lg" type="submit">
-                Continue with craftUI
-              </Button>
-            </form>
+            <div className="flex items-center gap-3">
+              <form action="/authorize/continue" method="post">
+                <input name="id" type="hidden" value={id} />
+                <Button size="lg" type="submit">
+                  Continue with craftUI
+                </Button>
+              </form>
+              <form action="/authorize/cancel" method="post">
+                <input name="id" type="hidden" value={id} />
+                <Button size="lg" type="submit" variant="ghost">
+                  Cancel
+                </Button>
+              </form>
+            </div>
           </>
         )}
       </main>

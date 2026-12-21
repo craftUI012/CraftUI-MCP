@@ -8,7 +8,7 @@ import type { BuyerProps } from "./server/signin";
 import { signInRoute } from "./server/signin";
 
 // The Worker. Cloudflare's OAuth provider sits in front:
-// - /mcp/buyer needs a buyer's token; with one, it reaches handleMcp with the
+// - /mcp/pro (craftUI-Pro) needs a buyer's token; with one, it reaches handleMcp with the
 //   buyer (ctx.props). Without, the provider answers 401 with the sign-in
 //   metadata, which is how the editor knows to open /authorize.
 // - /token, /register and the /.well-known metadata are the provider's own.
@@ -18,7 +18,7 @@ import { signInRoute } from "./server/signin";
 const DAY = 24 * 60 * 60;
 
 // Tokens are bound to one resource URL. Online that's
-// https://mcp.craftui.space/mcp/buyer; on this machine, the localhost
+// https://mcp.craftui.space/mcp/pro; on this machine, the localhost
 // address the test runs on. Any other host gets the live one.
 const originOf = (request: Request) => {
   const url = new URL(request.url);
@@ -37,7 +37,7 @@ const providerFor = (origin: string) =>
       fetch: (request, _env, ctx) =>
         handleMcp(request, (ctx as unknown as { props: BuyerProps }).props),
     },
-    apiRoute: "/mcp/buyer",
+    apiRoute: "/mcp/pro",
     authorizeEndpoint: "/authorize",
     clientRegistrationEndpoint: "/register",
     defaultHandler: {
@@ -50,8 +50,8 @@ const providerFor = (origin: string) =>
     refreshTokenIdleTTL: 60 * DAY,
     refreshTokenTTL: 365 * DAY,
     resourceMetadata: {
-      resource: `${origin}/mcp/buyer`,
-      resource_name: "craftUI (buyers)",
+      resource: `${origin}/mcp/pro`,
+      resource_name: "craftUI-Pro",
     },
     scopesSupported: ["items"],
     tokenEndpoint: "/token",

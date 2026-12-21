@@ -75,6 +75,15 @@ const sessionCookie = async (userId) => {
   return `better-auth.session_token=${signed}; __Secure-better-auth.session_token=${signed}`;
 };
 
+// A page's words as a reader sees them (React splits joined text with <!-- -->).
+const visibleText = (html) =>
+  html
+    .replaceAll(/<script[\s\S]*?<\/script>/g, " ")
+    .replaceAll(/<!-- -->/g, "")
+    .replaceAll(/<[^>]+>/g, " ")
+    .replaceAll("&#x27;", "'")
+    .replaceAll(/\s+/g, " ");
+
 const cookieFrom = (response) =>
   (response.headers.get("set-cookie") ?? "").split(";")[0];
 
@@ -100,7 +109,7 @@ const startSignIn = async () => {
     code_challenge: challenge,
     code_challenge_method: "S256",
     redirect_uri: REDIRECT,
-    resource: `${MCP}/mcp/buyer`,
+    resource: `${MCP}/mcp/pro`,
     response_type: "code",
     scope: "items",
     state,
@@ -147,7 +156,7 @@ const signIn = async (flow, session) => {
 
 try {
   // No token: the buyer address asks for sign-in.
-  const bare = await fetch(`${MCP}/mcp/buyer`, {
+  const bare = await fetch(`${MCP}/mcp/pro`, {
     body: "{}",
     headers: { "content-type": "application/json" },
     method: "POST",
@@ -159,18 +168,15 @@ try {
     `${bare.status} ${bare.headers.get("www-authenticate")?.slice(0, 80)}`
   );
   const metadata = await fetch(
-    `${MCP}/.well-known/oauth-protected-resource/mcp/buyer`
+    `${MCP}/.well-known/oauth-protected-resource/mcp/pro`
   ).then((response) => response.json());
-  check("protected resource metadata", metadata.resource === `${MCP}/mcp/buyer`, metadata.resource);
+  check("protected resource metadata", metadata.resource === `${MCP}/mcp/pro`, metadata.resource);
 
   // Consent page.
   const flow = await startSignIn();
   check("authorize → consent page + cookie", flow.consent?.startsWith("/connect/") && flow.cookie.startsWith("__Host-craftui-signin="), flow.consent);
-  const consent = await fetch(`${MCP}${flow.consent}`).then((response) => response.text());
-  check(
-    "consent page names the app and where it returns",
-    consent.includes("Sign-in test editor") && consent.includes("localhost:9999")
-  );
+  const consent = visibleText(await fetch(`${MCP}${flow.consent}`).then((response) => response.text()));
+  check("consent page names the app", consent.includes("Sign-in test editor wants to use your craftUI plan"));
 
   // Guards: no cookie → refused.
   const id = flow.consent.split("/").pop();
@@ -182,6 +188,28 @@ try {
   check(
     "continue without the browser's cookie → refused",
     (noCookie.headers.get("location") ?? "").includes("error=expired")
+  );
+
+  // Cancel sends the editor "denied", with its state.
+  const cancelled = await startSignIn();
+  const cancelId = cancelled.consent.split("/").pop();
+  const denied = await fetch(`${MCP}/authorize/cancel`, {
+    body: new URLSearchParams({ id: cancelId }),
+    headers: { cookie: cancelled.cookie },
+    method: "POST",
+    redirect: "manual",
+  });
+  const deniedTo = new URL(denied.headers.get("location") ?? "http://x/");
+  check(
+    "cancel → editor hears access_denied",
+    deniedTo.origin + deniedTo.pathname === REDIRECT &&
+      deniedTo.searchParams.get("error") === "access_denied" &&
+      deniedTo.searchParams.get("state") === cancelled.state
+  );
+  const consentLocal = consent;
+  check(
+    "consent page says 'your editor on this computer' for localhost",
+    consentLocal.includes("your editor on this computer") && !consentLocal.includes("localhost:9999")
   );
 
   // A buyer signs in.
@@ -211,7 +239,7 @@ try {
       code_verifier: flow.verifier,
       grant_type: "authorization_code",
       redirect_uri: REDIRECT,
-      resource: `${MCP}/mcp/buyer`,
+      resource: `${MCP}/mcp/pro`,
     }),
     method: "POST",
   }).then((response) => response.json());
@@ -220,7 +248,7 @@ try {
   // MCP with the token.
   const client = new Client({ name: "signin-e2e", version: "1.0.0" });
   await client.connect(
-    new StreamableHTTPClientTransport(new URL(`${MCP}/mcp/buyer`), {
+    new StreamableHTTPClientTransport(new URL(`${MCP}/mcp/pro`), {
       requestInit: { headers: { authorization: `Bearer ${tokens.access_token}` } },
     })
   );
@@ -243,12 +271,12 @@ try {
   const pitch = await open.callTool({ arguments: { item: "arc-carousel" }, name: "get_item" });
   check(
     "same item on /mcp → pitch, no code",
-    !pitch.content[0].text.includes("## Files") && pitch.content[0].text.includes("/mcp/buyer")
+    !pitch.content[0].text.includes("## Files") && pitch.content[0].text.includes("/mcp/pro")
   );
   await open.close();
 
   // A bad token.
-  const forged = await fetch(`${MCP}/mcp/buyer`, {
+  const forged = await fetch(`${MCP}/mcp/pro`, {
     body: "{}",
     headers: { authorization: "Bearer nope:nope:nope", "content-type": "application/json" },
     method: "POST",

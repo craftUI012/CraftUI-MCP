@@ -7,7 +7,7 @@ import { CRAFTUI_ORIGIN } from "@/constants/site";
 
 import { exchangeHandoff } from "./craftui";
 
-// Buyer sign-in for the editor (OAuth, /mcp/buyer). The editor opens
+// Buyer sign-in for the editor (OAuth, craftUI-Pro at /mcp/pro). The editor opens
 // /authorize; the user sees which app is asking and where it sends them
 // back (the consent page, /connect/<id>), then signs in on craftUI exactly
 // as on the site (magic link, pay-first). craftUI sends a one-time code back
@@ -109,6 +109,24 @@ const continueToCraftui = async (request: Request, env: SignInEnv) => {
   return redirect(connect.toString());
 };
 
+/** POST /authorize/cancel: back to the editor, which hears "denied". */
+const cancel = async (request: Request, env: SignInEnv) => {
+  const form = await request.formData().catch(() => null);
+  const id = String(form?.get("id") ?? "");
+  const pending =
+    id && cookieOf(request) === id ? await readPending(env.OAUTH_KV, id) : null;
+  if (!pending) {
+    return redirect(page(id || "expired", "expired"));
+  }
+  await env.OAUTH_KV.delete(key(id));
+  const back = new URL(pending.oauth.redirectUri);
+  back.searchParams.set("error", "access_denied");
+  if (pending.oauth.state) {
+    back.searchParams.set("state", pending.oauth.state);
+  }
+  return redirect(back.toString(), { "Set-Cookie": setCookie("", 0) });
+};
+
 /** GET /auth/callback: craftUI's answer; finish the editor's sign-in. */
 const callback = async (request: Request, env: SignInEnv) => {
   const url = new URL(request.url);
@@ -154,6 +172,9 @@ export const signInRoute = (request: Request, env: SignInEnv) => {
   }
   if (pathname === "/authorize/continue" && request.method === "POST") {
     return continueToCraftui(request, env);
+  }
+  if (pathname === "/authorize/cancel" && request.method === "POST") {
+    return cancel(request, env);
   }
   if (pathname === "/auth/callback" && request.method === "GET") {
     return callback(request, env);

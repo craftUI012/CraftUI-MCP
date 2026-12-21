@@ -5,7 +5,7 @@ import { buildServer } from "./mcp";
 import type { BuyerProps } from "./signin";
 
 // One MCP request, for both addresses: /mcp (anyone, no sign-in) and
-// /mcp/buyer (a signed-in buyer, through the OAuth provider in
+// /mcp/pro (craftUI-Pro: a signed-in buyer, through the OAuth provider in
 // src/server.ts). Stateless: a fresh server and transport per POST, so any
 // Worker instance can answer and nothing is kept between requests. JSON
 // answers, no event stream: every tool answers in one go.
