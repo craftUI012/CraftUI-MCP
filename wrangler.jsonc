@@ -6,6 +6,11 @@
   "main": "@tanstack/react-start/server-entry",
   "observability": { "enabled": true },
   "upload_source_maps": true,
+  // Served on mcp.craftui.space only (Cloudflare adds the DNS record). The
+  // workers.dev address is off, so the site never shows up twice.
+  "routes": [{ "pattern": "mcp.craftui.space", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
   // The craftUI site, through its Internal entrypoint (craftUI-Pro/worker.ts):
   // the catalog, item files and sign-in handoffs. Worker to Worker, never
   // over the public internet.
