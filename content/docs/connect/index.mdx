@@ -1,0 +1,36 @@
+---
+title: Connect
+description: Add the craftUI MCP server to your AI editor. One address, no API key.
+---
+
+Add one or both addresses to your editor as a remote (HTTP) MCP server:
+
+| Name | Address | |
+| --- | --- | --- |
+| craftUI | `https://mcp.craftui.space/mcp` | Free. No account, no sign-in. |
+| craftUI-Pro | `https://mcp.craftui.space/mcp/pro` | For craftUI buyers. Your editor asks you to sign in once. |
+
+Not a buyer? Add craftUI. Bought a plan or an item? Add craftUI-Pro: it does everything craftUI does, and paid items your plan covers come with their code.
+
+## Your editor
+
+- [Claude Code](/docs/connect/claude-code)
+- [Claude (claude.ai and Claude Desktop)](/docs/connect/claude)
+- [Cursor (Grok Build)](/docs/connect/cursor)
+- [VS Code with GitHub Copilot](/docs/connect/vs-code)
+- [Codex](/docs/connect/codex)
+- [ChatGPT](/docs/connect/chatgpt)
+- [Gemini CLI](/docs/connect/gemini-cli)
+- [Devin Desktop (Windsurf)](/docs/connect/devin-desktop)
+
+## Any other editor
+
+Add a server with:
+
+- **Transport:** Streamable HTTP (often just "HTTP"). Not stdio, and not SSE.
+- **URL:** one of the addresses above.
+- **Authentication:** none for craftUI. For craftUI-Pro, OAuth: the server tells the editor where to sign in, registers the editor by itself and uses PKCE, so there's no client ID or secret to enter.
+
+## Check it works
+
+Ask your editor: "Search craftUI for a pricing section." It should answer with a few craftUI items and their preview links. On craftUI-Pro, "what's my craftUI access?" shows your plan.

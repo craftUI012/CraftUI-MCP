@@ -1,0 +1,38 @@
+---
+title: Claude Code
+description: Add the craftUI MCP server to Claude Code with one command.
+---
+
+## Add the server
+
+```bash
+claude mcp add --transport http craftUI https://mcp.craftui.space/mcp
+```
+
+craftUI buyers, for paid items:
+
+```bash
+claude mcp add --transport http craftUI-Pro https://mcp.craftui.space/mcp/pro
+```
+
+A server added this way belongs to the folder you ran the command in. To have it in every project, add `--scope user` before the name. To share it with your team through the repository, use `--scope project`, which writes `.mcp.json`:
+
+```json title=".mcp.json"
+{
+  "mcpServers": {
+    "craftUI": { "type": "http", "url": "https://mcp.craftui.space/mcp" }
+  }
+}
+```
+
+## Sign in (craftUI-Pro)
+
+1. Start Claude Code and type `/mcp`.
+2. Pick **craftUI-Pro** and choose **Authenticate**. Your browser opens craftUI's sign-in page.
+3. Click **Continue with craftUI** and sign in. You're sent back to Claude Code.
+
+From a terminal instead: `claude mcp login craftUI-Pro`. Claude Code keeps the sign-in fresh by itself. To sign out: `/mcp`, pick craftUI-Pro, **Clear authentication**.
+
+## Use it
+
+Ask in your own words, e.g. "add a craftUI pricing section with a yearly toggle". Type `/` to find the **build_with_craftui** prompt.

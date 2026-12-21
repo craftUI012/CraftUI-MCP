@@ -1,0 +1,30 @@
+---
+title: Cursor
+description: Add the craftUI MCP server to Cursor (now Grok Build) with one click or a config file.
+---
+
+Cursor is now Grok Build. Its MCP setup is unchanged: the same install links and the same `.cursor/mcp.json`.
+
+## One click
+
+- [Add craftUI](cursor://anysphere.cursor-deeplink/mcp/install?name=craftUI&config=eyJ1cmwiOiJodHRwczovL21jcC5jcmFmdHVpLnNwYWNlL21jcCJ9)
+- [Add craftUI-Pro](cursor://anysphere.cursor-deeplink/mcp/install?name=craftUI-Pro&config=eyJ1cmwiOiJodHRwczovL21jcC5jcmFmdHVpLnNwYWNlL21jcC9wcm8ifQ%3D%3D)
+
+## Or by hand
+
+In your project's `.cursor/mcp.json`, or `~/.cursor/mcp.json` for every project:
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "craftUI": { "url": "https://mcp.craftui.space/mcp" },
+    "craftUI-Pro": { "url": "https://mcp.craftui.space/mcp/pro" }
+  }
+}
+```
+
+Keep only the one you need.
+
+## Sign in (craftUI-Pro)
+
+craftUI-Pro shows as needing sign-in. Click it, and your browser opens craftUI's sign-in page; sign in and you're sent back.

@@ -1,0 +1,24 @@
+---
+title: Claude
+description: Add craftUI to claude.ai and Claude Desktop as a custom connector.
+---
+
+Custom connectors are set up on claude.ai and work in Claude Desktop and the Claude apps too.
+
+## Add the connector
+
+1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
+2. Click **Add**, then **Add custom connector**.
+3. Enter the address: `https://mcp.craftui.space/mcp` (or `https://mcp.craftui.space/mcp/pro` for craftUI-Pro), and a name if asked: craftUI or craftUI-Pro.
+4. Click **Continue**. Claude detects how the server signs in:
+   - **craftUI:** no sign-in.
+   - **craftUI-Pro:** OAuth, which Claude sets up by itself. Leave it as detected.
+5. Click **Add**. For craftUI-Pro, click **Connect** on the connector and sign in with craftUI.
+
+On the Free plan you can add one custom connector. On Team and Enterprise, an Owner adds it under **Organization settings > Connectors**, then each member clicks **Connect**.
+
+A connector's sign-in settings can't be changed after it's added: to switch from craftUI to craftUI-Pro, remove it and add the other one.
+
+## Use it
+
+In a chat, ask for what you're building, e.g. "find a craftUI hero section for a fintech landing page". Claude shows the matches and their preview links.

@@ -1,0 +1,38 @@
+---
+title: Workflows
+description: Ways to use the craftUI MCP server, with the requests that start them.
+---
+
+You talk to your editor as usual. These are requests that work well, and what the editor does with them.
+
+## Build a page from sections
+
+> Build the landing page for our dev tool: a hero, a feature grid, pricing and an FAQ. Use craftUI sections.
+
+The editor searches for each part with your goal, shows you a few matches per part with their live previews, and installs the ones you pick. Then it puts them in order on the page and wires in your copy.
+
+Tip: say what the product is and who it's for. Search uses it to pick sections that suit you.
+
+## Add one block
+
+> Add a craftUI API keys table to the settings page.
+
+The editor finds the block, reads your `package.json` and `components.json`, and installs the block with setup notes for your framework, Tailwind version and shadcn/ui base.
+
+## Adapt an item to your brand
+
+> Make the craftUI feedback switch use our accent colour and work in dark mode.
+
+Before changing anything, the editor asks for a tweak guide: which values the design depends on, the rules to keep (spacing, motion timings, accessibility), and what's safe to change. The change keeps the item's feel.
+
+## Fix an install or build error
+
+> The craftUI pricing section fails to build: "Module not found: Can't resolve '@/components/ui/badge'".
+
+The editor sends the error (never your code) and gets the known fixes for that item and your setup, such as a missing shadcn primitive, a Tailwind version mismatch, or a Base UI vs Radix difference.
+
+## Find something free first
+
+> Is there a free craftUI section for a newsletter signup?
+
+Search can be limited to free items. When a paid item is the best match, the editor tells you what it is and offers the free ones closest to it.

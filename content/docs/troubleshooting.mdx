@@ -1,0 +1,43 @@
+---
+title: Troubleshooting
+description: The messages the craftUI MCP server can answer with, and what to do about each.
+---
+
+## The editor doesn't list the server
+
+- **Claude Code:** servers added with `claude mcp add` belong to the folder you ran it in. Start Claude Code in that folder, or add the server with `--scope user` to have it everywhere.
+- Restart the editor after adding a server; most only read their MCP list at start.
+- Check the address: `https://mcp.craftui.space/mcp` or `https://mcp.craftui.space/mcp/pro`, over HTTP (streamable HTTP), not a local command.
+
+## "craftUI's site didn't answer in time"
+
+craftUI itself was slow to answer. Ask again in a moment. It isn't caused by your request or by sign-in.
+
+## "No craftUI item is called …"
+
+The name doesn't match an item. The answer lists the closest names; the editor can pick one or search instead.
+
+## A paid item shows its description instead of its code
+
+On the craftUI address, paid items never include code. Buyers connect craftUI-Pro (`https://mcp.craftui.space/mcp/pro`) and sign in; ask your editor "what's my craftUI access?" to check what your plan covers.
+
+## Sign-in pages
+
+**"This sign-in has expired."** A sign-in lasts 15 minutes and must finish in the browser it started in. Start again from your editor.
+
+**"No craftUI plan on this account."** craftUI-Pro is for accounts with a plan or a purchase. Signed in with another email than the one you bought with? Sign out of craftui.space and start again with that email. Free items work on the craftUI address without signing in.
+
+**"Sign-in didn't finish."** craftUI couldn't confirm the sign-in. Start again from your editor.
+
+## The editor keeps asking to sign in
+
+Editors refresh their sign-in by themselves. After 60 days without use, or a year after signing in, they ask once more. If it asks every time, clear the server's sign-in in the editor and sign in again.
+
+## An item fails to install or build
+
+Tell your editor the error. It sends the error text to `report_problem` and gets the known fixes for your setup. The usual causes:
+
+- shadcn/ui isn't set up yet: run `npx shadcn@latest init` first.
+- A missing shadcn primitive: the setup notes list the ones the item needs.
+- Tailwind CSS 3: craftUI is built and tested with Tailwind CSS 4, and some items use v4-only classes. `npx @tailwindcss/upgrade` moves a project to v4.
+- Radix-based shadcn/ui: items that use shadcn primitives are written against their Base UI versions (shadcn's `base-*` styles, the CLI's default). In a Radix project, expect type errors where an item passes `render` instead of `asChild`.

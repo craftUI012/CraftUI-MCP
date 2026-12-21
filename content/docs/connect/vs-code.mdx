@@ -1,0 +1,35 @@
+---
+title: VS Code
+description: Add the craftUI MCP server to VS Code for GitHub Copilot.
+---
+
+## One click
+
+- [Add craftUI to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522craftUI%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.craftui.space%252Fmcp%2522%257D)
+- [Add craftUI-Pro to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522craftUI-Pro%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.craftui.space%252Fmcp%252Fpro%2522%257D)
+
+## Or from a terminal
+
+```bash
+code --add-mcp '{"name":"craftUI","type":"http","url":"https://mcp.craftui.space/mcp"}'
+```
+
+## Or by hand
+
+Run **MCP: Add Server** from the Command Palette, or add to `.vscode/mcp.json`:
+
+```json title=".vscode/mcp.json"
+{
+  "servers": {
+    "craftUI": { "type": "http", "url": "https://mcp.craftui.space/mcp" }
+  }
+}
+```
+
+The top-level key is `servers` here, not `mcpServers`.
+
+## Sign in (craftUI-Pro)
+
+On first use, VS Code opens craftUI's sign-in page in your browser. Sign in and you're sent back.
+
+On Copilot Business or Enterprise, your organization has to allow MCP servers in Copilot.

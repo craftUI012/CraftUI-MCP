@@ -3,15 +3,17 @@ import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
-import { META_THEME_COLORS, SITE } from "@/constants/site";
+import { META_THEME_COLORS } from "@/constants/site";
 import { fontVariables } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
+import { baseHead, mergeHeads } from "@/seo/head";
+import { siteJsonLd } from "@/seo/json-ld";
 
 import appCss from "../app.css?url";
 
 // The same document craftUI's app/layout.tsx renders: theme-color script,
-// body classes, sound, theme and toaster. Page tags come from each route's
-// head() (phase 4 adds createPageHead, the counterpart of createPageMetadata).
+// body classes, sound, theme and toaster. Site-wide tags and JSON-LD come
+// from seo/ here; each page adds its own with createPageHead.
 const THEME_COLOR_SCRIPT = `
               try {
                 if (localStorage.theme === 'dark' || ((!('theme' in localStorage) || localStorage.theme === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -45,14 +47,9 @@ const RootDocument = ({ children }: { children: React.ReactNode }) => (
 );
 
 export const Route = createRootRoute({
-  head: () => ({
-    links: [{ href: appCss, rel: "stylesheet" }],
-    meta: [
-      { charSet: "utf-8" },
-      { content: "width=device-width, initial-scale=1", name: "viewport" },
-      { title: SITE.TITLE },
-      { content: SITE.DESCRIPTION.META, name: "description" },
-    ],
-  }),
+  head: () =>
+    mergeHeads(baseHead(), siteJsonLd(), {
+      links: [{ href: appCss, rel: "stylesheet" }],
+    }),
   shellComponent: RootDocument,
 });

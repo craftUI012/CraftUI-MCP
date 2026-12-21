@@ -18,12 +18,34 @@
     "components/ui/separator.tsx",
     "components/ui/tabs.tsx",
     "components/ui/tooltip.tsx",
-    "components/ui/sonner.tsx"
+    "components/ui/sonner.tsx",
+    "public/favicon.ico",
+    "public/favicon-96x96.png",
+    "public/favicon.svg",
+    "public/apple-touch-icon.png",
+    "public/android-chrome-192x192.png",
+    "public/android-chrome-512x512.png",
+    "public/android-chrome-maskable-512x512.png",
+    "lib/highlight-code.ts",
+    "components/code-block-command.tsx",
+    "components/copy-button.tsx",
+    "components/callout.tsx",
+    "components/code-tabs.tsx",
+    "components/docs-copy-page.tsx",
+    "components/docs-nav-link.tsx",
+    "components/docs-share-menu.tsx",
+    "components/ui/accordion.tsx",
+    "components/ui/aspect-ratio.tsx",
+    "components/new-hero-section/browse/invert-lens.tsx",
+    "components/brand-context-menu.tsx"
   ],
   "owned": [
     "constants/site.ts",
     "constants/routes.ts",
-    "constants/links.ts"
+    "constants/links.ts",
+    "mdx-components.tsx",
+    "components/site-header.tsx",
+    "components/docs-article.tsx"
   ],
   "shimmed": [
     "next/link",

@@ -1,0 +1,36 @@
+---
+title: Free and paid
+description: What every craftUI MCP user gets, what buyers get, and how signing in works.
+---
+
+## Everyone
+
+On either address, without an account:
+
+- Search and filters across every craftUI item, free and paid.
+- **Free items, whole:** install command, every file, DESIGN.md design notes, props and setup notes.
+- Tweak guides and known fixes for free items.
+
+## Paid items without a plan
+
+On the craftUI address, or signed in without a plan, a paid item answers with what it is, its live preview, what a plan unlocks, the prices, a link to buy, and free items that do a similar job. Never its code.
+
+## Buyers
+
+Connect **craftUI-Pro**, `https://mcp.craftui.space/mcp/pro`, and sign in once. Every paid item your plan covers then comes with its code and design notes, exactly like a free one. `my_access` shows your plan.
+
+A plan is checked on every call: when a yearly plan renews you keep going without signing in again, and when one ends, paid items go back to their description. Code you've already installed stays yours.
+
+Plans and prices: [craftUI pricing](https://www.craftui.space/pricing), or ask your editor ("what does a craftUI plan cost?"), which calls `get_pricing`.
+
+## How signing in works
+
+1. Your editor connects to craftUI-Pro and opens a craftUI page in your browser. It names the app asking and what it will get.
+2. **Continue with craftUI** takes you to craftUI's usual sign-in: your email, then the link craftUI sends you. Already signed in on craftui.space? You go straight back.
+3. You're sent back to your editor, which stays signed in. It asks again after 60 days without use, and after a year at most.
+
+There's nothing to copy or paste, and no API key. Your editor gets the right to read the items your plan covers and your plan; your email and payment details stay with craftUI.
+
+Only craftUI accounts with a plan or a purchase can sign in. Without one you'll see a page that says so, with the craftUI address (which works without an account) and the plans.
+
+To sign out, remove the server's sign-in in your editor (in Claude Code: `/mcp`, pick craftUI-Pro, **Clear authentication**).

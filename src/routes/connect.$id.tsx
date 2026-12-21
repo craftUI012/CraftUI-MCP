@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { CRAFTUI_ORIGIN, SITE } from "@/constants/site";
 import { TYPE } from "@/constants/typography";
 import { cn } from "@/lib/utils";
+import { createPageHead } from "@/seo/head";
 
 // The consent page of craftUI-Pro sign-in (src/server/signin.ts): which app
 // is asking, what it gets, where it sends the user back to, then Continue
@@ -57,7 +58,7 @@ const isLocal = (host: string) =>
 const ConnectPage = () => {
   const { id } = Route.useParams();
   const { error } = Route.useSearch();
-  const data = Route.useLoaderData();
+  const data: ConnectData = Route.useLoaderData();
   const problem = error ?? (data.clientName ? null : "expired");
   const appName = appNameOf(data.clientName ?? "");
   const local = isLocal(data.redirectHost ?? "");
@@ -150,12 +151,14 @@ const ConnectPage = () => {
 
 export const Route = createFileRoute("/connect/$id")({
   component: ConnectPage,
-  head: () => ({
-    meta: [
-      { title: `Sign in · ${SITE.NAME}` },
-      { content: "noindex, nofollow", name: "robots" },
-    ],
-  }),
+  head: ({ params }) =>
+    createPageHead({
+      description: "Sign in to craftUI to use your paid items in your AI editor.",
+      noIndex: true,
+      ogImage: false,
+      path: `/connect/${params.id}`,
+      title: "Sign in",
+    }),
   loader: ({ params }) => loadSignIn({ data: params.id }),
   validateSearch: (search: Record<string, unknown>): { error?: Problem } => {
     const error = search.error;

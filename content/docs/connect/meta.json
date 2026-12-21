@@ -1,0 +1,14 @@
+{
+  "title": "Connect",
+  "pages": [
+    "index",
+    "claude-code",
+    "claude",
+    "cursor",
+    "vs-code",
+    "codex",
+    "chatgpt",
+    "gemini-cli",
+    "devin-desktop"
+  ]
+}

@@ -1,0 +1,32 @@
+---
+title: Codex
+description: Add the craftUI MCP server to Codex (CLI, IDE extension and the ChatGPT desktop app).
+---
+
+The Codex CLI, its IDE extension and the ChatGPT desktop app share one config, so adding craftUI once covers all three.
+
+## Add the server
+
+```bash
+codex mcp add craftUI --url https://mcp.craftui.space/mcp
+```
+
+Or in `~/.codex/config.toml`:
+
+```toml title="~/.codex/config.toml"
+[mcp_servers.craftUI]
+url = "https://mcp.craftui.space/mcp"
+
+[mcp_servers.craftUI-Pro]
+url = "https://mcp.craftui.space/mcp/pro"
+```
+
+Keep only the one you need.
+
+## Sign in (craftUI-Pro)
+
+```bash
+codex mcp login craftUI-Pro
+```
+
+Your browser opens craftUI's sign-in page. In the IDE extension and the desktop app, use the server's **Authenticate** button instead.

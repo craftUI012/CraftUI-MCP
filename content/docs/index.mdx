@@ -1,11 +1,42 @@
 ---
-title: craftUI MCP
-description: Connect your AI editor to craftUI.
+title: Introduction
+description: craftUI's MCP server lets your AI editor search craftUI, install components into your project and adapt them without breaking their design.
 ---
 
-## Phase 0 check
+The craftUI MCP server connects your AI editor (Claude Code, Cursor, VS Code, ChatGPT, Codex and others) to [craftUI](https://www.craftui.space): landing-page sections, product blocks, micro-interactions, animated backgrounds and isometric illustrations, built on shadcn/ui, React and Tailwind CSS.
 
-This page is MDX, compiled by **fumadocs-mdx** and served by TanStack Start.
+Once it's connected, you ask your editor for what you're building, in your own words. The editor finds the right craftUI items, shows you their live previews, installs the one you pick and adapts it to your project, using each item's design notes so the result still looks and moves the way it was designed.
 
-- A list item
-- `inline code`
+## Two addresses
+
+| Name | Address | For |
+| --- | --- | --- |
+| craftUI | `https://mcp.craftui.space/mcp` | Everyone. No account, no sign-in. |
+| craftUI-Pro | `https://mcp.craftui.space/mcp/pro` | craftUI buyers. Sign in once; paid items then come with their code. |
+
+Free items come whole on both: code, install command and design notes. On the craftUI address, a paid item answers with what it is, where to try it and what a plan unlocks. See [Free and paid](/docs/free-and-paid).
+
+## Quick start
+
+In Claude Code:
+
+```bash
+claude mcp add --transport http craftUI https://mcp.craftui.space/mcp
+```
+
+Then ask, for example:
+
+- "Find a craftUI pricing section with a monthly / yearly toggle and add it to the landing page."
+- "Add the craftUI feedback switch to the settings page, in our brand colours."
+- "Which craftUI blocks would fit a usage dashboard?"
+
+Every other editor: [Connect](/docs/connect).
+
+## What your editor can do
+
+- **Search** every craftUI item by what you need, with filters for library, category, type and style.
+- **Install** an item with its shadcn command, or write its files directly, with setup notes for your framework, Tailwind version and shadcn/ui base.
+- **Adapt** an item: for a change you describe, it gets the values and rules its design depends on.
+- **Fix** install, build, typecheck and runtime errors with the known fixes for your setup.
+
+The full list: [Tools](/docs/tools).

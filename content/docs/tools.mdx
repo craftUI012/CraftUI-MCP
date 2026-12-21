@@ -1,0 +1,63 @@
+---
+title: Tools
+description: Every tool the craftUI MCP server gives your editor, what it does and what it needs.
+---
+
+Your editor picks these tools by itself from what you ask. You don't call them by name, but you can: "use search_items to find…" works when you want to steer it.
+
+## search_items
+
+Searches every craftUI item by what you need, in plain words, e.g. "pricing table with monthly/yearly toggle" or "settings page sidebar". Each match comes with its description, use cases, whether it's free or paid, and a live preview link.
+
+| Input | What it is |
+| --- | --- |
+| `query` | What you need, in plain words. |
+| `library`, `category`, `type`, `style` | Filters. `list_filters` gives their values; a parent category includes its children. |
+| `price` | `free`, `paid` or `any` (the default). |
+| `goal` | What you're building, e.g. "pricing page for a B2B SaaS". |
+| `page`, `pageSize` | Paging; 10 results a page by default. |
+
+## list_filters
+
+Every value `search_items` accepts as a filter (libraries, categories, types and styles), each with its label and how many items it has.
+
+## get_item
+
+One item, by its name from `search_items` (e.g. `feedback-switch`) or its product code.
+
+- **Free item, or a paid item your plan covers** (on craftUI-Pro): its install command, every file, its DESIGN.md design notes, props, dependencies, and setup notes for your project.
+- **Paid item without access**: what it is, where to try it free, what a plan unlocks, the prices and free alternatives.
+
+| Input | What it is |
+| --- | --- |
+| `item` | The item's name or product code. Required. |
+| `framework` | `next`, `vite`, `tanstack-start`, `remix`, `astro` or `other`. |
+| `tailwind` | `3` or `4`. |
+| `shadcnBase` | `radix`, `base-ui` (for `base-*` styles in components.json) or `none`. |
+| `goal` | What you're building. |
+
+Editors read the setup fields from your `package.json` and `components.json`, so the notes fit your project.
+
+## get_tweak_guide
+
+How to make one change to an item without breaking its design: the parts of its DESIGN.md that matter for that change, such as which values to touch, the rules to keep, and the motion and accessibility notes. For example, `change`: "make it a vertical list with dark mode".
+
+Takes `item` and `change` (both required), plus the same setup fields as `get_item`.
+
+## report_problem
+
+For an install, build, typecheck or runtime error with an item: returns the known fixes for that error and your setup. The report also reaches the craftUI team, so problems that keep coming up get fixed in the item.
+
+Takes `error` (the error text; the first lines are enough), and optionally `item`, `stage` (`install`, `build`, `typecheck` or `runtime`) and the setup fields. Editors send the error text, never your code.
+
+## get_pricing
+
+craftUI's plans: what each costs and unlocks, the launch offer while one runs, and the link to buy.
+
+## my_access
+
+On craftUI-Pro only: what your craftUI account unlocks. Your plan, the items you bought one by one, and for a yearly plan when the paid year ends.
+
+## Prompt: build_with_craftui
+
+A ready-made starting point in editors that show MCP prompts (in Claude Code, type `/`). Give it what you're building, e.g. "landing page for a dev tool", and it walks the editor through finding and installing the right sections and blocks.

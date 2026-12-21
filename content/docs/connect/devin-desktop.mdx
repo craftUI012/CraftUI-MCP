@@ -1,0 +1,22 @@
+---
+title: Devin Desktop
+description: Add the craftUI MCP server to Devin Desktop (formerly Windsurf).
+---
+
+Windsurf is now Devin Desktop.
+
+## Add the server
+
+The simplest way is the app itself: in the Agents window, open **Customize**, then **MCPs**, and add a server with the address `https://mcp.craftui.space/mcp` (or `https://mcp.craftui.space/mcp/pro` for craftUI-Pro).
+
+With the Devin CLI:
+
+```bash
+devin mcp add craftUI https://mcp.craftui.space/mcp
+```
+
+Add `-s user` to have it in every project.
+
+## Sign in (craftUI-Pro)
+
+When craftUI-Pro shows **Needs authentication**, click **Authenticate**. Your browser opens craftUI's sign-in page. With the CLI: `devin mcp login craftUI-Pro`.

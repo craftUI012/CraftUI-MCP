@@ -68,6 +68,10 @@ const visit = (file) => {
     return;
   }
   copied.add(file);
+  // Images and other assets are copied as they are; only code has imports.
+  if (!/\.(?:[cm]?[jt]sx?|css)$/.test(file)) {
+    return;
+  }
   const text = readFileSync(join(SOURCE, file), "utf8");
   const dir = dirname(join(SOURCE, file));
   const pattern = file.endsWith(".css") ? CSS_IMPORT_PATTERN : IMPORT_PATTERN;
@@ -80,6 +84,8 @@ const visit = (file) => {
       } else {
         unresolved.push(`${file} → ${spec}`);
       }
+    } else if (spec.startsWith("node:")) {
+      // Built into Node and Workers (nodejs_compat): nothing to install.
     } else if (spec.startsWith("next/") || spec === "next") {
       if (!shimmed.has(spec)) {
         missingShims.set(spec, [...(missingShims.get(spec) ?? []), file]);

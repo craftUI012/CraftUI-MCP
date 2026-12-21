@@ -1,0 +1,28 @@
+---
+title: Gemini CLI
+description: Add the craftUI MCP server to Gemini CLI.
+---
+
+## Add the server
+
+```bash
+gemini mcp add --transport http craftUI https://mcp.craftui.space/mcp
+```
+
+That adds it to the current project. Add `-s user` (before the name) to have it everywhere.
+
+Or in `~/.gemini/settings.json` (every project) or `.gemini/settings.json` (this project):
+
+```json title="~/.gemini/settings.json"
+{
+  "mcpServers": {
+    "craftUI": { "httpUrl": "https://mcp.craftui.space/mcp" }
+  }
+}
+```
+
+`httpUrl` is the HTTP transport; `url` would mean the older SSE transport.
+
+## Sign in (craftUI-Pro)
+
+Gemini CLI starts the sign-in when it first connects; to start it yourself, run `/mcp auth craftUI-Pro` inside Gemini CLI.

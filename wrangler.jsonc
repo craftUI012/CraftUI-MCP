@@ -17,6 +17,8 @@
   // over the public internet.
   // Sign-in grants and tokens for /mcp/buyer (@cloudflare/workers-oauth-provider),
   // plus sign-ins in progress (src/server/signin.ts, keys "signin:<id>").
+  // Daily at 03:17 UTC: the 90-day text cleanup (src/server/cleanup.ts).
+  "triggers": { "crons": ["17 3 * * *"] },
   "kv_namespaces": [
     { "binding": "OAUTH_KV", "id": "813b53fdbeb449c0a78a4e26308f5677" }
   ],

@@ -1,0 +1,36 @@
+---
+title: Privacy
+description: Exactly what the craftUI MCP server records when your editor uses it, and what it never records.
+---
+
+We record how the server is used, so we can see what people look for, what they install and where they get stuck, and make craftUI better for it.
+
+## What we record
+
+One record per tool call:
+
+- The tool, the time, how long the answer took, and whether it worked (and if not, the kind of error).
+- Your editor's name and version, as it announces itself (e.g. "claude-code 2.1").
+- What the editor sent: search text, filters, your goal, the change you asked for, an error message, the item names, and your setup (framework, Tailwind version, shadcn/ui base). Each text is cut to its first 500 characters.
+- The items the answer returned.
+- A visitor ID that changes every day: a one-way fingerprint of the day, your IP address and your editor's user agent. It lets us see that calls came from the same place that day, without storing the IP address or being able to work back to it.
+- On craftUI-Pro only: your craftUI user ID, so we know which calls came from buyers.
+
+## What we never record
+
+- Your code or your files. Editors send error text, not code.
+- Your email address, password or payment details.
+- Your IP address.
+- API keys or tokens.
+
+## Signing in (craftUI-Pro)
+
+Signing in happens on craftui.space, with your craftUI account. The MCP server receives only your craftUI user ID and name. It keeps your editor's sign-in (your user ID, name and the editor's name) so the editor stays signed in, until you sign out in the editor or it expires. The one-time code used during sign-in is deleted within minutes.
+
+## How long we keep it
+
+After 90 days, the text your editor sent (search text, goal, change and error message) is deleted from every record, automatically each day. What remains (which tools, items, editors and setups were used) holds nothing you wrote, and we keep it to see how use changes over time.
+
+## Where it's kept
+
+Records are stored in craftUI's database. The server runs on Cloudflare.

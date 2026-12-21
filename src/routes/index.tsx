@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { CRAFTUI_ORIGIN, SITE } from "@/constants/site";
 import { TYPE } from "@/constants/typography";
 import { cn } from "@/lib/utils";
+import { createPageHead } from "@/seo/head";
 
 // Phase 0 placeholder: craftUI's brand layer on TanStack Start. The real home
 // page comes in phase 4.
@@ -35,4 +36,14 @@ const Home = () => (
   </TooltipProvider>
 );
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+  component: Home,
+  head: () =>
+    createPageHead({
+      absoluteTitle: true,
+      description: SITE.DESCRIPTION.META,
+      ogImage: false,
+      path: "/",
+      title: SITE.TITLE,
+    }),
+});

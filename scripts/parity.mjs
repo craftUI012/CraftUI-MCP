@@ -18,6 +18,7 @@
 //   3. tokens        every CSS custom property on :root and .dark has the same
 //                    computed value, in light and in dark
 //   4. base text     the body's font, size, colours and smoothing match
+//   5. fonts load    each of craftUI's four font families really loads here
 //
 // Framework plumbing (script chunks, module preloads) is left out of 2:
 // those differ by design and crawlers ignore them.
@@ -66,8 +67,24 @@ if (!process.env.MCP_URL) {
 // [this site's path, craftUI's path of the same kind]
 const PAGE_PAIRS = [
   ["/", "/"],
-  ["/docs", "/docs"],
+  // craftUI's /docs redirects to /about; its installation guide is the
+  // plain docs article this site's docs pages match. Its docs pages also
+  // preload the fonts its live item previews use (Roboto Flex, Instrument
+  // Serif, Anton); this site has no previews, so only the count differs.
+  ["/docs", "/docs/installation", ["count link rel=preload type=font/woff2"]],
 ];
+
+// Head tags that differ on purpose, with the reason. Everything else must
+// match craftUI kind for kind.
+const ALLOWED_DIFFERENCES = new Map([
+  // Search Console's tag verifies www.craftui.space only; this subdomain is
+  // verified on its own (or through a Domain property).
+  ["meta name=google-site-verification", "Search Console verifies www only"],
+]);
+
+// JSON-LD node types that stand for each other: craftUI describes its code
+// (SoftwareSourceCode), this site the server (SoftwareApplication).
+const SAME_JSON_LD_TYPE = new Map([["SoftwareApplication", "SoftwareSourceCode"]]);
 
 // Head tags that belong to one framework's loading, not to the page.
 const PLUMBING = new Set([
@@ -148,7 +165,7 @@ const headOf = async (url) => {
   return { jsonLd, kinds, lang, status: response.status };
 };
 
-for (const [ours, theirs] of PAGE_PAIRS) {
+for (const [ours, theirs, allowedHere = []] of PAGE_PAIRS) {
   const problems = [];
   const [mine, craftui] = await Promise.all([
     headOf(`${MCP}${ours}`),
@@ -162,9 +179,12 @@ for (const [ours, theirs] of PAGE_PAIRS) {
   }
   for (const [kind, count] of craftui.kinds) {
     const here = mine.kinds.get(kind) ?? 0;
+    if (ALLOWED_DIFFERENCES.has(kind)) {
+      continue;
+    }
     if (here === 0) {
       problems.push(`missing   ${kind}`);
-    } else if (here !== count) {
+    } else if (here !== count && !allowedHere.includes(`count ${kind}`)) {
       problems.push(`count     ${kind}: craftUI ${count}, here ${here}`);
     }
   }
@@ -173,7 +193,11 @@ for (const [ours, theirs] of PAGE_PAIRS) {
       problems.push(`extra     ${kind}`);
     }
   }
-  const types = (list) => list.map((node) => String(node.type)).sort().join(", ");
+  const types = (list) =>
+    list
+      .map((node) => SAME_JSON_LD_TYPE.get(String(node.type)) ?? String(node.type))
+      .sort()
+      .join(", ");
   if (types(mine.jsonLd) !== types(craftui.jsonLd)) {
     problems.push(`JSON-LD types: craftUI [${types(craftui.jsonLd)}], here [${types(mine.jsonLd)}]`);
   }
@@ -302,6 +326,34 @@ for (const scheme of ["light", "dark"]) {
     }
   }
   record(`base text (${scheme})`, baseProblems);
+}
+
+// 5. Fonts load. The CSS can name the right family while its file 404s
+// (it did: the page then quietly used the system font), so each of craftUI's
+// four families must actually load here, in the weight craftUI uses.
+{
+  const page = await browser.newPage();
+  await page.goto(`${MCP}/`, { waitUntil: "networkidle" });
+  const failed = await page.evaluate(async () => {
+    const wanted = [
+      '400 16px "Geist Variable"',
+      '400 16px "Geist Mono Variable"',
+      '400 16px "Inter Variable"',
+      '500 16px "Caveat"',
+    ];
+    const results = await Promise.all(
+      wanted.map(async (font) => {
+        const faces = await document.fonts.load(font).catch(() => []);
+        return faces.some((face) => face.status === "loaded") ? null : font;
+      })
+    );
+    return results.filter(Boolean);
+  });
+  record(
+    "fonts load",
+    failed.map((font) => `didn't load: ${font}`)
+  );
+  await page.close();
 }
 
 await browser.close();

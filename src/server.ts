@@ -3,6 +3,8 @@ import startHandler from "@tanstack/react-start/server-entry";
 
 import { FALLBACK_SITE_ORIGIN } from "@/constants/site";
 
+import { agentFile } from "./server/agent-files";
+import { clearOldText } from "./server/cleanup";
 import { handleMcp } from "./server/handle";
 import type { BuyerProps } from "./server/signin";
 import { signInRoute } from "./server/signin";
@@ -13,7 +15,8 @@ import { signInRoute } from "./server/signin";
 //   metadata, which is how the editor knows to open /authorize.
 // - /token, /register and the /.well-known metadata are the provider's own.
 // - Everything else is the site: the sign-in steps (src/server/signin.ts),
-//   then TanStack Start (pages, docs, the open /mcp).
+//   the files for crawlers and agents (src/server/agent-files.ts), then
+//   TanStack Start (pages, docs, the open /mcp).
 
 const DAY = 24 * 60 * 60;
 
@@ -45,7 +48,9 @@ const providerFor = (origin: string) =>
         (await signInRoute(
           request,
           env as Parameters<typeof signInRoute>[1]
-        )) ?? startHandler.fetch(request),
+        )) ??
+        (await agentFile(request)) ??
+        startHandler.fetch(request),
     },
     refreshTokenIdleTTL: 60 * DAY,
     refreshTokenTTL: 365 * DAY,
@@ -53,7 +58,8 @@ const providerFor = (origin: string) =>
       resource: `${origin}/mcp/pro`,
       resource_name: "craftUI-Pro",
     },
-    scopesSupported: ["items"],
+    // offline_access: ChatGPT asks for it to get refresh tokens.
+    scopesSupported: ["items", "offline_access"],
     tokenEndpoint: "/token",
   });
 
@@ -68,5 +74,14 @@ export default {
       providers.set(origin, provider);
     }
     return provider.fetch(request, env, ctx);
+  },
+  // Daily: the 90-day text cleanup (src/server/cleanup.ts).
+  scheduled(_controller, _env, ctx) {
+    ctx.waitUntil(
+      clearOldText().then(
+        (count) => console.log(`[cleanup] cleared text from ${count} records`),
+        (error: unknown) => console.error("[cleanup] failed", error)
+      )
+    );
   },
 } satisfies ExportedHandler<Env>;
