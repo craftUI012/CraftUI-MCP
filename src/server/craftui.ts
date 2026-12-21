@@ -94,3 +94,22 @@ export const exchangeHandoff = async (input: {
   }
   return { ok: true, result: (await response.json()) as HandoffResult };
 };
+
+export interface Access {
+  entitlements: HandoffResult["entitlements"];
+  isAdmin: boolean;
+  name: string;
+  yearlyPeriodEnd: string | null;
+}
+
+/** What a signed-in user's account unlocks right now (read fresh). */
+export const fetchAccess = async (userId: string): Promise<Access | null> => {
+  const response = await call(`/access?user=${encodeURIComponent(userId)}`);
+  if (response.status === 404) {
+    return null;
+  }
+  if (!response.ok) {
+    throw new CraftuiUnavailable("/access", `HTTP ${response.status}`);
+  }
+  return response.json();
+};

@@ -5,13 +5,14 @@ import { z } from "zod";
 import { CRAFTUI_ORIGIN } from "@/constants/site";
 
 import { closestItems, findItem, getCatalog } from "./catalog";
-import { CraftuiUnavailable, fetchItem } from "./craftui";
+import { CraftuiUnavailable, fetchAccess, fetchItem } from "./craftui";
 import { tweakGuide } from "./design-notes";
 import type { Caller, ToolEvent } from "./events";
 import { record } from "./events";
-import { buyUrl, pitch, plansLine } from "./pitch";
+import { BUYER_URL, buyUrl, OPEN_URL, pitch, plansLine } from "./pitch";
 import type { FilterName } from "./search";
 import { allowedValues, search } from "./search";
+import type { BuyerProps } from "./signin";
 import type { Setup } from "./setup";
 import {
   diagnose,
@@ -38,6 +39,10 @@ Workflow:
 4. If an install, build, typecheck or runtime error comes up, call report_problem with the error text.
 
 Free items come with everything. Paid items need a craftUI plan: get_item explains what a plan unlocks, and get_pricing lists the plans.`;
+
+const OPEN_NOTE = `\n\nThis is the open address (${OPEN_URL}), with no sign-in, so paid items show what a plan unlocks instead of their code. Buyers connect ${BUYER_URL} instead: the editor asks them to sign in to craftUI once, and paid items they own then come with their code.`;
+
+const BUYER_NOTE = `\n\nThe user is signed in to craftUI on this address (${BUYER_URL}): get_item returns the code of every paid item their plan covers, and my_access shows their plan.`;
 
 // --- Input fields shared by several tools ---------------------------------
 
@@ -159,7 +164,7 @@ const setupOf = (input: Setup) => ({
 
 // --- The server --------------------------------------------------------------
 
-export const buildServer = (caller: Caller) => {
+export const buildServer = (caller: Caller, buyer: BuyerProps | null) => {
   const server = new McpServer(
     {
       name: "craftui",
@@ -167,7 +172,7 @@ export const buildServer = (caller: Caller) => {
       version: "0.1.0",
       websiteUrl: CRAFTUI_ORIGIN,
     },
-    { instructions: INSTRUCTIONS }
+    { instructions: INSTRUCTIONS + (buyer ? BUYER_NOTE : OPEN_NOTE) }
   );
 
   // Runs a tool, then records its event; a site outage becomes one clear
@@ -431,7 +436,7 @@ export const buildServer = (caller: Caller) => {
               result: unknownItem(catalog, input.item),
             };
           }
-          const answer = await fetchItem(item.name);
+          const answer = await fetchItem(item.name, buyer?.userId);
           if (!answer) {
             return {
               event: { errorKind: "unknown_item" },
@@ -461,7 +466,7 @@ export const buildServer = (caller: Caller) => {
           const setupLines = setupNotes(item, files, setupOf(input));
           const component = item.component ?? "Component";
           const sections = [
-            `# ${item.title} (\`${item.name}\`, ${item.paid ? "paid, unlocked" : "free"})`,
+            `# ${item.title} (\`${item.name}\`, ${item.paid ? "paid, unlocked by the user's plan" : "free"})`,
             "",
             item.description,
             "",
@@ -476,7 +481,7 @@ export const buildServer = (caller: Caller) => {
             installCommand(item, catalog.site),
             "```",
             item.paid
-              ? "\nPaid item: the install command needs the user's personal token from the item's docs page while signed in. Or write the files below into the project directly."
+              ? "\nPaid item: the install command needs the user's personal token (on the item's docs page while signed in to craftUI). Simpler: write the files below into the project directly, then install the npm packages and shadcn primitives it lists."
               : "",
           ];
           if (setupLines.length > 0) {
@@ -569,7 +574,7 @@ export const buildServer = (caller: Caller) => {
               result: unknownItem(catalog, input.item),
             };
           }
-          const answer = await fetchItem(item.name);
+          const answer = await fetchItem(item.name, buyer?.userId);
           if (!answer) {
             return {
               event: { errorKind: "unknown_item" },
@@ -776,6 +781,66 @@ export const buildServer = (caller: Caller) => {
         };
       })
   );
+
+  // my_access (signed in only) -------------------------------------------------
+  if (buyer) {
+    server.registerTool(
+      "my_access",
+      {
+        annotations: { openWorldHint: false, readOnlyHint: true },
+        description:
+          "What the signed-in craftUI account unlocks: its plan, and for a yearly plan when the paid year ends.",
+        inputSchema: {},
+        outputSchema: {
+          allAccess: z.boolean(),
+          itemCodes: z.array(z.string()),
+          plan: z.enum(["lifetime", "yearly", "items", "none"]),
+          yearEndsAt: z.string().nullable(),
+        },
+        title: "My craftUI access",
+      },
+      () =>
+        run("my_access", {}, async () => {
+          const access = await fetchAccess(buyer.userId);
+          if (!access) {
+            return {
+              event: { errorKind: "no_user" },
+              result: failure(
+                "craftUI doesn't know this account any more. Sign out of the craftUI MCP server in the editor and sign in again."
+              ),
+            };
+          }
+          const { entitlements } = access;
+          let plan: "items" | "lifetime" | "none" | "yearly" = "none";
+          if (entitlements.hasLifetime) {
+            plan = "lifetime";
+          } else if (entitlements.hasYearly) {
+            plan = "yearly";
+          } else if (entitlements.itemIds.length > 0) {
+            plan = "items";
+          }
+          const { pricing } = await getCatalog();
+          const lines = {
+            items: `Items bought one by one: ${entitlements.itemIds.join(", ")}. Every other paid item shows what a plan unlocks.`,
+            lifetime:
+              "Lifetime: every paid item, and every future one, comes with its code and design notes.",
+            none: `No active plan or purchase, so paid items show what a plan unlocks. Plans: ${plansLine(pricing)}. Buy: ${buyUrl(pricing)}`,
+            yearly: `Yearly: every paid item comes with its code and design notes${access.yearlyPeriodEnd ? ` until ${access.yearlyPeriodEnd.slice(0, 10)}, when the plan renews unless cancelled` : ""}. Code already installed stays the user's.`,
+          };
+          return {
+            result: text(
+              `Signed in to craftUI${access.name ? ` as ${access.name}` : ""}.\n\n${lines[plan]}`,
+              {
+                allAccess: entitlements.hasAllAccess,
+                itemCodes: entitlements.itemIds,
+                plan,
+                yearEndsAt: access.yearlyPeriodEnd,
+              }
+            ),
+          };
+        })
+    );
+  }
 
   // build_with_craftui prompt -----------------------------------------------------
   server.registerPrompt(

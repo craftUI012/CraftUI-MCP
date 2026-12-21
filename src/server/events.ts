@@ -14,6 +14,8 @@ const TEXT_LIMIT = 500;
 export interface Caller {
   client: string | null;
   clientVersion: string | null;
+  /** The signed-in buyer's craftUI user ID (/mcp/buyer); null on /mcp. */
+  userId: string | null;
   /** A daily, one-way ID for "same caller", so calls string into a journey. */
   visitor: string;
 }
@@ -63,6 +65,7 @@ export const record = (
     itemsReturned: event.itemsReturned?.slice(0, 25),
     query: cap(event.query),
     tool,
+    userId: caller.userId ?? undefined,
     visitor: caller.visitor,
   };
   // Drop empty fields so the documents stay small and easy to group.
@@ -88,7 +91,8 @@ const hex = (bytes: ArrayBuffer) =>
 /** Who is calling, from the request alone (no sign-in needed). */
 export const callerOf = async (
   request: Request,
-  clientInfo: { name?: string; version?: string } | null
+  clientInfo: { name?: string; version?: string } | null,
+  userId: string | null
 ): Promise<Caller> => {
   const agent = request.headers.get("user-agent") ?? "";
   // "claude-code/2.1.4 (…)" → claude-code, 2.1.4
@@ -102,6 +106,7 @@ export const callerOf = async (
   return {
     client: clientInfo?.name ?? fromAgent?.[1] ?? null,
     clientVersion: clientInfo?.version ?? fromAgent?.[2] ?? null,
+    userId,
     visitor: hex(digest).slice(0, 16),
   };
 };

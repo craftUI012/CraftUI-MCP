@@ -1,0 +1,72 @@
+import { OAuthProvider } from "@cloudflare/workers-oauth-provider";
+import startHandler from "@tanstack/react-start/server-entry";
+
+import { FALLBACK_SITE_ORIGIN } from "@/constants/site";
+
+import { handleMcp } from "./server/handle";
+import type { BuyerProps } from "./server/signin";
+import { signInRoute } from "./server/signin";
+
+// The Worker. Cloudflare's OAuth provider sits in front:
+// - /mcp/buyer needs a buyer's token; with one, it reaches handleMcp with the
+//   buyer (ctx.props). Without, the provider answers 401 with the sign-in
+//   metadata, which is how the editor knows to open /authorize.
+// - /token, /register and the /.well-known metadata are the provider's own.
+// - Everything else is the site: the sign-in steps (src/server/signin.ts),
+//   then TanStack Start (pages, docs, the open /mcp).
+
+const DAY = 24 * 60 * 60;
+
+// Tokens are bound to one resource URL. Online that's
+// https://mcp.craftui.space/mcp/buyer; on this machine, the localhost
+// address the test runs on. Any other host gets the live one.
+const originOf = (request: Request) => {
+  const url = new URL(request.url);
+  return url.hostname === "localhost" || url.hostname === "127.0.0.1"
+    ? url.origin
+    : FALLBACK_SITE_ORIGIN;
+};
+
+const providerFor = (origin: string) =>
+  new OAuthProvider<Env>({
+    // Access tokens last an hour; the editor refreshes them by itself.
+    // A grant lasts a year at most and ends after 60 days unused. Access is
+    // checked on every call anyway, so a lapsed plan stops at once.
+    accessTokenTTL: 60 * 60,
+    apiHandler: {
+      fetch: (request, _env, ctx) =>
+        handleMcp(request, (ctx as unknown as { props: BuyerProps }).props),
+    },
+    apiRoute: "/mcp/buyer",
+    authorizeEndpoint: "/authorize",
+    clientRegistrationEndpoint: "/register",
+    defaultHandler: {
+      fetch: async (request, env) =>
+        (await signInRoute(
+          request,
+          env as Parameters<typeof signInRoute>[1]
+        )) ?? startHandler.fetch(request),
+    },
+    refreshTokenIdleTTL: 60 * DAY,
+    refreshTokenTTL: 365 * DAY,
+    resourceMetadata: {
+      resource: `${origin}/mcp/buyer`,
+      resource_name: "craftUI (buyers)",
+    },
+    scopesSupported: ["items"],
+    tokenEndpoint: "/token",
+  });
+
+const providers = new Map<string, OAuthProvider<Env>>();
+
+export default {
+  fetch(request, env, ctx) {
+    const origin = originOf(request);
+    let provider = providers.get(origin);
+    if (!provider) {
+      provider = providerFor(origin);
+      providers.set(origin, provider);
+    }
+    return provider.fetch(request, env, ctx);
+  },
+} satisfies ExportedHandler<Env>;

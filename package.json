@@ -13,10 +13,12 @@
     "brand:sync": "node scripts/brand-sync.mjs",
     "brand:check": "node scripts/brand-sync.mjs --check",
     "parity": "node scripts/parity.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "test:signin": "node scripts/signin-e2e.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
+    "@cloudflare/workers-oauth-provider": "1.5.0",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource-variable/inter": "^5.3.2",

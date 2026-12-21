@@ -3,7 +3,8 @@
   "name": "craftui-mcp",
   "compatibility_date": "2026-12-15",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry",
+  // src/server.ts: buyer sign-in (OAuth) around TanStack Start's handler.
+  "main": "src/server.ts",
   "observability": { "enabled": true },
   "upload_source_maps": true,
   // Served on mcp.craftui.space only (Cloudflare adds the DNS record). The
@@ -14,6 +15,11 @@
   // The craftUI site, through its Internal entrypoint (craftUI-Pro/worker.ts):
   // the catalog, item files and sign-in handoffs. Worker to Worker, never
   // over the public internet.
+  // Sign-in grants and tokens for /mcp/buyer (@cloudflare/workers-oauth-provider),
+  // plus sign-ins in progress (src/server/signin.ts, keys "signin:<id>").
+  "kv_namespaces": [
+    { "binding": "OAUTH_KV", "id": "813b53fdbeb449c0a78a4e26308f5677" }
+  ],
   "services": [
     { "binding": "CRAFTUI", "service": "craftui", "entrypoint": "Internal" }
   ]
