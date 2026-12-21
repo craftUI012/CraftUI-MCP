@@ -1,7 +1,9 @@
+import { MCP_SERVERS } from "@/constants/links";
+
 import type { Catalog, CatalogItem, Pricing } from "./types";
 
-export const OPEN_URL = "https://mcp.craftui.space/mcp";
-export const PRO_URL = "https://mcp.craftui.space/mcp/pro";
+export const OPEN_URL = MCP_SERVERS.craftUI.url;
+export const PRO_URL = MCP_SERVERS["craftUI-Pro"].url;
 
 // What a paid item looks like to someone without access: what it is, where
 // to try it free, what buying unlocks, the real prices and the launch line,

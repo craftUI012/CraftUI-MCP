@@ -7,6 +7,12 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
+import {
+  REPLAY_INSTALL,
+  REPLAY_ITEM,
+  REPLAY_STEPS,
+} from "../components/home/replay-session.ts";
+
 const url = new URL(process.env.MCP_URL ?? "http://localhost:3100/mcp");
 const client = new Client({ name: "craftui-smoke", version: "1.0.0" });
 await client.connect(new StreamableHTTPClientTransport(url));
@@ -100,6 +106,28 @@ check(
   "get_item, paid without access",
   !paid.text.includes("## Files") && paid.text.includes("Buy:"),
   `${paidName}: ${paid.text.split("\n")[0]}`
+);
+
+// The home page replays a real session (components/home/replay-session.ts):
+// the server must still answer it the same way.
+const replaySearch = REPLAY_STEPS.find(
+  (step) => step.kind === "tool" && step.name === "search_items"
+);
+const replayArgs = Object.fromEntries(
+  [...replaySearch.args.matchAll(/(\w+): "([^"]*)"/g)].map(([, key, value]) => [
+    key,
+    value,
+  ])
+);
+const replayFound = await call("search_items", { ...replayArgs, pageSize: 3 });
+const replayItem = await call("get_item", { item: REPLAY_ITEM });
+check(
+  "home page replay",
+  replayFound.result.structuredContent?.results?.[0]?.name === REPLAY_ITEM &&
+    // The registry's origin differs locally; the command and path don't.
+    replayItem.text.includes("npx shadcn@latest add ") &&
+    replayItem.text.includes(new URL(REPLAY_INSTALL.split(" ").at(-1)).pathname),
+  `first: ${replayFound.result.structuredContent?.results?.[0]?.name}`
 );
 
 const unknown = await call("get_item", { item: "feedbak-swich" });

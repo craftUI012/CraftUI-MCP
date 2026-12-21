@@ -6,3 +6,16 @@ export const LINK = {
   GITHUB: "https://github.com/craftUI012/CraftUI-MCP",
   GITHUB_ORG: "https://github.com/craftUI012",
 } as const;
+
+// The two addresses (content/docs/connect). craftUI is free and never asks
+// to sign in; craftUI-Pro is for buyers and signs in once with OAuth.
+export const MCP_SERVERS = {
+  craftUI: {
+    url: "https://mcp.craftui.space/mcp",
+  },
+  "craftUI-Pro": {
+    url: "https://mcp.craftui.space/mcp/pro",
+  },
+} as const;
+
+export type McpServerName = keyof typeof MCP_SERVERS;

@@ -229,7 +229,7 @@ export const buildServer = (caller: Caller, buyer: BuyerProps | null) => {
     {
       annotations: { openWorldHint: false, readOnlyHint: true },
       description:
-        "Search craftUI's sections, blocks, interactions, isometric illustrations and animated backgrounds by what the user needs, in plain words (e.g. \"pricing table with monthly/yearly toggle\", \"settings page sidebar\"). Filters narrow the search; list_filters gives their values. Returns matches with a description, use cases, free/paid and a live preview link.",
+        "Search craftUI's sections, blocks, interactions, isometric illustrations and animated backgrounds by what the user needs, in plain words (e.g. \"hero section for a developer tool\", \"settings page sidebar\"). Filters narrow the search; list_filters gives their values. Returns matches with a description, use cases, free/paid and a live preview link.",
       inputSchema: {
         category: z
           .string()
